@@ -7,7 +7,8 @@ import { colors } from '../../src/ui/theme';
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 function icon(name: IconName) {
-  return ({ color, size }: { color: string; size: number }) => <Ionicons name={name} size={size} color={color} />;
+  // Ikon menerima ColorValue dari React Navigation; Ionicons hanya menerima string.
+  return ({ color, size }: { color: unknown; size: number }) => <Ionicons name={name} size={size} color={String(color)} />;
 }
 
 export default function TabsLayout() {

@@ -1,14 +1,13 @@
 {
   "name": "latihan-tka",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "main": "expo-router/entry",
   "engines": {
     "node": ">=22.18"
   },
-  "//": "Versi paket sengaja '*' karena paket tidak dapat dipasang saat repo ini disusun. Jalankan `npm run setup` sekali (npm install + expo install --fix) agar semua versi selaras dengan Expo SDK terbaru, lalu commit package-lock.json. Lihat docs/05-build-dan-rilis.md.",
   "scripts": {
-    "setup": "npm install && npx expo install --fix",
+    "setup": "npm ci",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
@@ -22,23 +21,25 @@
     "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
-    "@expo/vector-icons": "*",
-    "@react-native-async-storage/async-storage": "*",
-    "@supabase/supabase-js": "*",
-    "expo": "*",
-    "expo-constants": "*",
-    "expo-linking": "*",
-    "expo-router": "*",
-    "expo-splash-screen": "*",
-    "expo-status-bar": "*",
-    "react": "*",
-    "react-native": "*",
-    "react-native-safe-area-context": "*",
-    "react-native-screens": "*"
+    "@expo/vector-icons": "15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "2.120.1",
+    "expo": "~58.1.3",
+    "expo-constants": "58.0.16",
+    "expo-linking": "58.0.17",
+    "expo-router": "58.1.0",
+    "expo-splash-screen": "58.0.15",
+    "expo-status-bar": "58.0.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.31.0"
   },
   "devDependencies": {
-    "@types/node": "*",
-    "@types/react": "*",
-    "typescript": "*"
-  }
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "typescript": "7.0.2"
+  },
+  "//": "Versi dikunci ke set bawaan Expo SDK 58 (node_modules/expo/bundledNativeModules.json) dan package-lock.json. Gunakan npm ci; jangan jalankan npm install untuk mengganti versi tanpa menguji ulang."
 }

@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22.x
-          # Setelah package-lock.json ditambahkan ke repo, aktifkan: cache: npm
+          cache: npm
 
       # Dua langkah ini murni Node (tanpa npm install) sehingga memberi sinyal meski instalasi bermasalah.
       - name: Validasi bank soal
@@ -24,15 +24,8 @@ jobs:
       - name: Tes logika
         run: npm test
 
-      - name: Instal dependensi
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            echo "package-lock.json belum ada: instal dan selaraskan versi Expo (jalankan 'npm run setup' lokal lalu commit lockfile)."
-            npm install
-            npx expo install --fix
-          fi
+      - name: Instal dependensi (dari package-lock.json)
+        run: npm ci
 
       - name: Cek tipe
         run: npm run typecheck

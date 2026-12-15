@@ -31,20 +31,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22.x
+          cache: npm
 
       - name: Gerbang kualitas (konten dan tes)
         run: |
           node scripts/validate-content.mjs
           npm test
 
-      - name: Instal dependensi
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-            npx expo install --fix
-          fi
+      - name: Instal dependensi (dari package-lock.json)
+        run: npm ci
 
       - uses: expo/expo-github-action@v8
         with:

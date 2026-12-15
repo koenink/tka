@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 · 2026-12-16
+
+Perbaikan build dan CI.
+
+- Dependensi dikunci: `package.json` memakai versi set bawaan Expo SDK 58 (`node_modules/expo/bundledNativeModules.json`), dan `package-lock.json` ditambahkan. Sebelumnya semua versi `*`, sehingga CI menginstal kombinasi yang tidak cocok dan `@expo/cli` gagal.
+- CI dan workflow build memakai `npm ci`. Langkah `expo install --fix` di CI dihapus.
+- `react-dom` dipasang eksplisit (19.3.0) untuk menutup konflik peer dari `@expo/metro-runtime`.
+- Pemeriksaan tipe lolos: ikon tab disesuaikan dengan tipe warna React Navigation; `tsconfig` menyertakan tipe Node untuk tes.
+- Bundel Android (`expo export`) lolos di lingkungan uji.
+
 ## 1.1.0 · 2026-12-15
 
 Paket tryout resmi.

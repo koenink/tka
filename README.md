@@ -24,14 +24,14 @@ Aplikasi mobile (Expo / React Native) untuk berlatih **Tes Kemampuan Akademik (T
 ## Mulai cepat
 
 ```bash
-npm run setup      # npm install + npx expo install --fix (menyelaraskan versi dengan Expo SDK), lalu commit package-lock.json
+npm run setup      # npm ci: memasang versi yang dikunci di package-lock.json (versi sudah diselaraskan dengan Expo SDK 58)
 npm run check      # validasi soal + cek tipe + tes
 npx expo start     # jalankan di Expo Go / emulator
 ```
 
 Build APK uji coba (EAS) dan rilis: lihat **`docs/05-build-dan-rilis.md`**.
 
-> **Penting, status verifikasi.** Repo ini disusun di lingkungan tanpa akses `npm install`, jadi **aplikasi belum pernah dijalankan atau dibuild**. Yang sudah diverifikasi: validator bank soal, 39 tes logika (Node), pengecekan tipe ketat untuk lapisan logika, dan sintaks seluruh berkas TSX. Yang belum: pengecekan tipe UI penuh, bundel Metro, dan tampilan di perangkat. Jalankan `npm run setup` dan `npm run check`; kemungkinan ada perbaikan kecil pada percobaan pertama (lihat bagian Pemecahan masalah di `docs/05-build-dan-rilis.md`).
+> **Status verifikasi (1.1.1).** Dijalankan di lingkungan uji dengan `npm ci` dari lockfile: validasi konten, 48 tes, pemeriksaan tipe penuh (`npm run typecheck`), dan bundel Android (`expo export`) lolos. Yang **belum** diuji: build EAS dan tampilan di perangkat nyata. Jalankan `npm run setup` lalu `npm run check` di mesin Anda sebelum membuat build.
 
 ## Struktur repo
 
