@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "subject": "BIN",
+  "grade": 9,
+  "chapters": [
+    {
+      "id": "bin9-teks",
+      "title": "Memahami teks"
+    },
+    {
+      "id": "bin9-kosakata",
+      "title": "Kosakata dan majas"
+    },
+    {
+      "id": "bin9-kalimat",
+      "title": "Ejaan dan kalimat"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "bin9-tesis-dan-argumen",
+      "title": "Tesis dan argumen"
+    },
+    {
+      "id": "bin9-struktur-teks-argumentasi",
+      "title": "Struktur teks argumentasi"
+    },
+    {
+      "id": "bin9-konjungsi-antarkalimat",
+      "title": "Konjungsi antarkalimat"
+    },
+    {
+      "id": "bin9-fakta-dan-opini",
+      "title": "Fakta dan opini"
+    },
+    {
+      "id": "bin9-isi-teks",
+      "title": "Isi teks"
+    },
+    {
+      "id": "bin9-tema-puisi",
+      "title": "Tema puisi"
+    },
+    {
+      "id": "bin9-majas",
+      "title": "Majas"
+    },
+    {
+      "id": "bin9-makna-kiasan",
+      "title": "Makna kiasan"
+    },
+    {
+      "id": "bin9-sinonim",
+      "title": "Sinonim"
+    },
+    {
+      "id": "bin9-kata-baku",
+      "title": "Kata baku"
+    },
+    {
+      "id": "bin9-kalimat-efektif",
+      "title": "Kalimat efektif"
+    },
+    {
+      "id": "bin9-konjungsi",
+      "title": "Konjungsi"
+    },
+    {
+      "id": "bin9-tanda-baca",
+      "title": "Tanda baca"
+    },
+    {
+      "id": "bin9-paragraf",
+      "title": "Paragraf"
+    },
+    {
+      "id": "bin9-jenis-paragraf",
+      "title": "Jenis paragraf"
+    }
+  ],
+  "groups": [
+    {
+      "id": "BIN9-G1",
+      "stimulus": "Sebagian sekolah melarang siswa membawa gawai ke sekolah. Menurut saya, larangan total kurang tepat. Gawai dapat menjadi sumber belajar, misalnya untuk mencari kamus daring atau membaca materi tambahan. Selain itu, orang tua dapat menghubungi anaknya jika terjadi keadaan darurat. Namun, penggunaan gawai tetap perlu diatur agar tidak mengganggu pelajaran. Oleh karena itu, sekolah sebaiknya membuat aturan penggunaan gawai, bukan melarangnya sepenuhnya."
+    },
+    {
+      "id": "BIN9-G2",
+      "stimulus": "Pagi\nEmbun menari di ujung daun,\nmentari mengintip dari balik bukit.\nAngin berbisik, \"Bangunlah, bangunlah,\"\ndan desa pun mulai berdetak."
+    }
+  ],
+  "questions": [
+    {
+      "id": "BIN9-001",
+      "chapter": "bin9-teks",
+      "competency": "bin9-tesis-dan-argumen",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BIN9-G1",
+      "stem": "Pendapat (tesis) penulis dalam teks tersebut adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "Siswa wajib membawa gawai."
+        },
+        {
+          "id": "b",
+          "text": "Larangan total membawa gawai kurang tepat."
+        },
+        {
+          "id": "c",
+          "text": "Gawai hanya dipakai untuk menelepon."
+        },
+        {
+          "id": "d",
+          "text": "Orang tua harus melarang anak memakai gawai."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Penulis menyatakan pendapatnya pada kalimat kedua: larangan total kurang tepat.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-002",
+      "chapter": "bin9-teks",
+      "competency": "bin9-struktur-teks-argumentasi",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BIN9-G1",
+      "stem": "Kalimat terakhir teks tersebut berfungsi sebagai ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "pengenalan masalah"
+        },
+        {
+          "id": "b",
+          "text": "argumen pendukung"
+        },
+        {
+          "id": "c",
+          "text": "penegasan ulang dan rekomendasi"
+        },
+        {
+          "id": "d",
+          "text": "contoh kasus"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Kalimat terakhir menegaskan pendapat penulis sekaligus memberi saran, yaitu sekolah membuat aturan penggunaan gawai.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-003",
+      "chapter": "bin9-teks",
+      "competency": "bin9-konjungsi-antarkalimat",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BIN9-G1",
+      "stem": "Kata namun pada teks tersebut menyatakan hubungan ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "sebab-akibat"
+        },
+        {
+          "id": "b",
+          "text": "pertentangan"
+        },
+        {
+          "id": "c",
+          "text": "urutan waktu"
+        },
+        {
+          "id": "d",
+          "text": "tujuan"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Namun dipakai untuk menyatakan pertentangan atau pembatasan terhadap kalimat sebelumnya.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-004",
+      "chapter": "bin9-teks",
+      "competency": "bin9-fakta-dan-opini",
+      "difficulty": "hard",
+      "type": "multi",
+      "group": "BIN9-G1",
+      "stem": "Pilih semua kalimat yang merupakan opini (pendapat).",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sebagian sekolah melarang siswa membawa gawai."
+        },
+        {
+          "id": "b",
+          "text": "Larangan total kurang tepat."
+        },
+        {
+          "id": "c",
+          "text": "Orang tua dapat menghubungi anaknya saat keadaan darurat."
+        },
+        {
+          "id": "d",
+          "text": "Sekolah sebaiknya membuat aturan penggunaan gawai."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "Opini mengandung penilaian atau saran (kurang tepat, sebaiknya). Kalimat tentang sebagian sekolah dan kemampuan orang tua menghubungi anak berupa pernyataan fakta.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-005",
+      "chapter": "bin9-teks",
+      "competency": "bin9-isi-teks",
+      "difficulty": "easy",
+      "type": "category",
+      "group": "BIN9-G1",
+      "stem": "Tentukan apakah tiap pernyataan sesuai dengan teks (Benar) atau tidak (Salah).",
+      "options": [
+        {
+          "id": "s1",
+          "text": "Penulis setuju dengan larangan total membawa gawai."
+        },
+        {
+          "id": "s2",
+          "text": "Penulis menyarankan adanya aturan penggunaan gawai."
+        },
+        {
+          "id": "s3",
+          "text": "Gawai dapat dipakai untuk membuka kamus daring."
+        }
+      ],
+      "answer": {
+        "s1": false,
+        "s2": true,
+        "s3": true
+      },
+      "explanation": "Penulis justru menilai larangan total kurang tepat. Dua pernyataan lain sesuai teks.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-006",
+      "chapter": "bin9-teks",
+      "competency": "bin9-tema-puisi",
+      "difficulty": "easy",
+      "type": "single",
+      "group": "BIN9-G2",
+      "stem": "Tema puisi tersebut adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "suasana pagi hari di desa"
+        },
+        {
+          "id": "b",
+          "text": "kesedihan karena perpisahan"
+        },
+        {
+          "id": "c",
+          "text": "perjuangan para pahlawan"
+        },
+        {
+          "id": "d",
+          "text": "kemarahan kepada alam"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Embun, mentari, dan desa yang mulai bergerak menggambarkan suasana pagi.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-007",
+      "chapter": "bin9-kosakata",
+      "competency": "bin9-majas",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BIN9-G2",
+      "stem": "Majas yang digunakan pada larik \"Angin berbisik\" adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "hiperbola"
+        },
+        {
+          "id": "b",
+          "text": "personifikasi"
+        },
+        {
+          "id": "c",
+          "text": "metafora"
+        },
+        {
+          "id": "d",
+          "text": "ironi"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Angin (benda mati) dilukiskan bertingkah seperti manusia yang berbisik. Ini personifikasi.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-008",
+      "chapter": "bin9-kosakata",
+      "competency": "bin9-makna-kiasan",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Makna kata tulang punggung pada kalimat \"Ia adalah tulang punggung keluarga\" adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "bagian tubuh yang kuat"
+        },
+        {
+          "id": "b",
+          "text": "penopang utama keluarga"
+        },
+        {
+          "id": "c",
+          "text": "orang yang sakit punggung"
+        },
+        {
+          "id": "d",
+          "text": "anggota keluarga tertua"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Tulang punggung di sini bermakna kiasan, yaitu orang yang menopang kebutuhan keluarga.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-009",
+      "chapter": "bin9-kosakata",
+      "competency": "bin9-majas",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Majas hiperbola terdapat pada kalimat ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bunga itu menari-nari ditiup angin."
+        },
+        {
+          "id": "b",
+          "text": "Hatinya hancur berkeping-keping mendengar kabar itu."
+        },
+        {
+          "id": "c",
+          "text": "Wajahnya bagai bulan purnama."
+        },
+        {
+          "id": "d",
+          "text": "Dia adalah singa di arena itu."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Hancur berkeping-keping adalah pernyataan yang dilebih-lebihkan (hiperbola). Pilihan lain: personifikasi, simile, metafora.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-010",
+      "chapter": "bin9-kosakata",
+      "competency": "bin9-sinonim",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Persamaan kata gigih adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "pantang menyerah"
+        },
+        {
+          "id": "b",
+          "text": "mudah putus asa"
+        },
+        {
+          "id": "c",
+          "text": "lemah"
+        },
+        {
+          "id": "d",
+          "text": "santai"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Gigih berarti tekun dan pantang menyerah.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-011",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-kata-baku",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Pasangan kata yang keduanya baku adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "analisa, praktek"
+        },
+        {
+          "id": "b",
+          "text": "analisis, praktik"
+        },
+        {
+          "id": "c",
+          "text": "analisis, praktek"
+        },
+        {
+          "id": "d",
+          "text": "analisa, praktik"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Bentuk baku adalah analisis dan praktik.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-012",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-kata-baku",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Penulisan yang baku adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "kerjasama"
+        },
+        {
+          "id": "b",
+          "text": "kerja sama"
+        },
+        {
+          "id": "c",
+          "text": "kerja-sama"
+        },
+        {
+          "id": "d",
+          "text": "kerja–sama"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Dalam KBBI, bentuk baku adalah kerja sama (dua kata terpisah).",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-013",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-kalimat-efektif",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Kalimat yang efektif adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para penonton naik ke atas panggung."
+        },
+        {
+          "id": "b",
+          "text": "Para penonton naik ke panggung."
+        },
+        {
+          "id": "c",
+          "text": "Para penonton-penonton naik ke atas panggung."
+        },
+        {
+          "id": "d",
+          "text": "Para penonton itu semuanya-semuanya naik ke panggung."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Naik ke atas adalah pleonasme karena naik sudah berarti ke atas. Penonton-penonton dengan para juga berlebihan.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-014",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-konjungsi",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Gabungan dua kalimat \"Hujan turun deras. Jalan menjadi banjir.\" yang tepat adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hujan turun deras sehingga jalan menjadi banjir."
+        },
+        {
+          "id": "b",
+          "text": "Hujan turun deras tetapi jalan menjadi banjir."
+        },
+        {
+          "id": "c",
+          "text": "Hujan turun deras jika jalan menjadi banjir."
+        },
+        {
+          "id": "d",
+          "text": "Hujan turun deras atau jalan menjadi banjir."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Hubungan kedua kalimat adalah sebab-akibat, sehingga konjungsi yang tepat adalah sehingga.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-015",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-tanda-baca",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Kalimat dengan tanda baca yang tepat adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adi sudah belajar, tetapi ia masih gugup."
+        },
+        {
+          "id": "b",
+          "text": "Adi sudah belajar tetapi, ia masih gugup."
+        },
+        {
+          "id": "c",
+          "text": "Adi, sudah belajar tetapi ia masih gugup."
+        },
+        {
+          "id": "d",
+          "text": "Adi sudah belajar tetapi ia, masih gugup."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Koma ditempatkan sebelum kata tetapi yang menghubungkan dua klausa setara.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-016",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-paragraf",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "(1) Olahraga teratur bermanfaat bagi kesehatan. (2) Jantung menjadi lebih kuat. (3) Berat badan lebih mudah dijaga. (4) Tidur pun menjadi lebih nyenyak. Kalimat utama paragraf tersebut adalah kalimat ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1)"
+        },
+        {
+          "id": "b",
+          "text": "(2)"
+        },
+        {
+          "id": "c",
+          "text": "(3)"
+        },
+        {
+          "id": "d",
+          "text": "(4)"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Kalimat (1) memuat gagasan umum, sedangkan kalimat lain menjelaskan manfaatnya.",
+      "status": "draft"
+    },
+    {
+      "id": "BIN9-017",
+      "chapter": "bin9-kalimat",
+      "competency": "bin9-jenis-paragraf",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Perhatikan paragraf berikut. (1) Olahraga teratur bermanfaat bagi kesehatan. (2) Jantung menjadi lebih kuat. (3) Berat badan lebih mudah dijaga. (4) Tidur pun menjadi lebih nyenyak. Kalimat utama berada di awal paragraf, lalu diikuti kalimat penjelas. Paragraf tersebut termasuk paragraf ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "induktif"
+        },
+        {
+          "id": "b",
+          "text": "deduktif"
+        },
+        {
+          "id": "c",
+          "text": "campuran"
+        },
+        {
+          "id": "d",
+          "text": "naratif"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Paragraf dengan kalimat utama di awal disebut deduktif.",
+      "status": "draft"
+    }
+  ]
+}

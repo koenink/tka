@@ -1,0 +1,44 @@
+{
+  "name": "latihan-tka",
+  "version": "1.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "//": "Versi paket sengaja '*' karena paket tidak dapat dipasang saat repo ini disusun. Jalankan `npm run setup` sekali (npm install + expo install --fix) agar semua versi selaras dengan Expo SDK terbaru, lalu commit package-lock.json. Lihat docs/05-build-dan-rilis.md.",
+  "scripts": {
+    "setup": "npm install && npx expo install --fix",
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "validate:content": "node scripts/validate-content.mjs",
+    "typecheck": "tsc --noEmit",
+    "typecheck:logic": "tsc -p tsconfig.logic.json",
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.ts\"",
+    "check": "npm run validate:content && npm run typecheck && npm test",
+    "export:android": "expo export --platform android --output-dir dist",
+    "icons": "python3 scripts/make-icons.py"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "*",
+    "@react-native-async-storage/async-storage": "*",
+    "@supabase/supabase-js": "*",
+    "expo": "*",
+    "expo-constants": "*",
+    "expo-linking": "*",
+    "expo-router": "*",
+    "expo-splash-screen": "*",
+    "expo-status-bar": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "react-native-screens": "*"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "@types/react": "*",
+    "typescript": "*"
+  }
+}
