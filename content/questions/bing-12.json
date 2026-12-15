@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "subject": "BING",
+  "grade": 12,
+  "chapters": [
+    {
+      "id": "bing12-reading",
+      "title": "Reading comprehension"
+    },
+    {
+      "id": "bing12-grammar",
+      "title": "Grammar and structure"
+    },
+    {
+      "id": "bing12-vocab",
+      "title": "Vocabulary and functional text"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "bing12-main-idea",
+      "title": "Main idea"
+    },
+    {
+      "id": "bing12-detail",
+      "title": "Detail"
+    },
+    {
+      "id": "bing12-cause-and-effect",
+      "title": "Cause and effect"
+    },
+    {
+      "id": "bing12-vocabulary-in-context",
+      "title": "Vocabulary in context"
+    },
+    {
+      "id": "bing12-inference",
+      "title": "Inference"
+    },
+    {
+      "id": "bing12-conditional-sentence",
+      "title": "Conditional sentence"
+    },
+    {
+      "id": "bing12-passive-voice",
+      "title": "Passive voice"
+    },
+    {
+      "id": "bing12-reported-speech",
+      "title": "Reported speech"
+    },
+    {
+      "id": "bing12-preposition-of-time",
+      "title": "Preposition of time"
+    },
+    {
+      "id": "bing12-articles",
+      "title": "Articles"
+    },
+    {
+      "id": "bing12-conjunction",
+      "title": "Conjunction"
+    },
+    {
+      "id": "bing12-synonym",
+      "title": "Synonym"
+    },
+    {
+      "id": "bing12-functional-text",
+      "title": "Functional text"
+    }
+  ],
+  "groups": [
+    {
+      "id": "BING12-G1",
+      "stimulus": "Mia joined the school's recycling club last semester. Every Friday, members collect used bottles and paper from each classroom and sort them in the school yard. At first, only ten students took part. Now, more than forty students join the activity because they have seen how clean the school looks. Mia hopes that the club can also teach the students' families to reduce waste at home."
+    }
+  ],
+  "questions": [
+    {
+      "id": "BING12-001",
+      "chapter": "bing12-reading",
+      "competency": "bing12-main-idea",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BING12-G1",
+      "stem": "What is the text mainly about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A school club that cares for the environment and keeps growing"
+        },
+        {
+          "id": "b",
+          "text": "A competition between two schools"
+        },
+        {
+          "id": "c",
+          "text": "A new rule about school uniforms"
+        },
+        {
+          "id": "d",
+          "text": "A teacher who loves gardening"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The text describes Mia's recycling club, how it works, and how it grows.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-002",
+      "chapter": "bing12-reading",
+      "competency": "bing12-detail",
+      "difficulty": "easy",
+      "type": "single",
+      "group": "BING12-G1",
+      "stem": "How often do the club members collect bottles and paper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every day"
+        },
+        {
+          "id": "b",
+          "text": "Every Friday"
+        },
+        {
+          "id": "c",
+          "text": "Every month"
+        },
+        {
+          "id": "d",
+          "text": "Every semester"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The text says, \"Every Friday, members collect used bottles and paper.\"",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-003",
+      "chapter": "bing12-reading",
+      "competency": "bing12-cause-and-effect",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BING12-G1",
+      "stem": "Why do more students join the activity now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are forced by the teachers."
+        },
+        {
+          "id": "b",
+          "text": "They have seen how clean the school looks."
+        },
+        {
+          "id": "c",
+          "text": "They want to win a prize."
+        },
+        {
+          "id": "d",
+          "text": "They want to skip classes."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The text says more students join \"because they have seen how clean the school looks.\"",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-004",
+      "chapter": "bing12-vocab",
+      "competency": "bing12-vocabulary-in-context",
+      "difficulty": "medium",
+      "type": "single",
+      "group": "BING12-G1",
+      "stem": "The word \"sort\" in the text is closest in meaning to ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "throw away"
+        },
+        {
+          "id": "b",
+          "text": "arrange into groups"
+        },
+        {
+          "id": "c",
+          "text": "burn"
+        },
+        {
+          "id": "d",
+          "text": "hide"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "To sort things means to arrange them into groups or categories.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-005",
+      "chapter": "bing12-reading",
+      "competency": "bing12-detail",
+      "difficulty": "medium",
+      "type": "category",
+      "group": "BING12-G1",
+      "stem": "Decide whether each statement is True or False based on the text.",
+      "options": [
+        {
+          "id": "s1",
+          "text": "The club collects used bottles and paper."
+        },
+        {
+          "id": "s2",
+          "text": "The club started with forty students."
+        },
+        {
+          "id": "s3",
+          "text": "Mia wants families to help reduce waste at home."
+        }
+      ],
+      "answer": {
+        "s1": true,
+        "s2": false,
+        "s3": true
+      },
+      "explanation": "The club started with only ten students (statement 2 is false). The other statements match the text.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-006",
+      "chapter": "bing12-reading",
+      "competency": "bing12-inference",
+      "difficulty": "hard",
+      "type": "single",
+      "group": "BING12-G1",
+      "stem": "What does Mia hope for the club in the future?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To sell recycled products"
+        },
+        {
+          "id": "b",
+          "text": "To teach students' families to reduce waste"
+        },
+        {
+          "id": "c",
+          "text": "To move to a bigger school"
+        },
+        {
+          "id": "d",
+          "text": "To stop collecting bottles"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The last sentence says Mia hopes the club can teach students' families to reduce waste at home.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-007",
+      "chapter": "bing12-grammar",
+      "competency": "bing12-conditional-sentence",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "If I ____ more time, I would learn to play the guitar.",
+      "options": [
+        {
+          "id": "a",
+          "text": "have"
+        },
+        {
+          "id": "b",
+          "text": "had"
+        },
+        {
+          "id": "c",
+          "text": "will have"
+        },
+        {
+          "id": "d",
+          "text": "has had"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "This is a second conditional (unreal present): if + past simple, would + verb.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-008",
+      "chapter": "bing12-grammar",
+      "competency": "bing12-passive-voice",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "The window ____ by the wind last night.",
+      "options": [
+        {
+          "id": "a",
+          "text": "broke"
+        },
+        {
+          "id": "b",
+          "text": "was broken"
+        },
+        {
+          "id": "c",
+          "text": "is broken"
+        },
+        {
+          "id": "d",
+          "text": "has broken"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The window receives the action, so a passive past form (was broken) is needed.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-009",
+      "chapter": "bing12-grammar",
+      "competency": "bing12-reported-speech",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Rina said, \"I am tired.\" In reported speech: Rina said that she ____ tired.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is"
+        },
+        {
+          "id": "b",
+          "text": "was"
+        },
+        {
+          "id": "c",
+          "text": "will be"
+        },
+        {
+          "id": "d",
+          "text": "has been"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "In reported speech, present simple (am) usually backshifts to past simple (was).",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-010",
+      "chapter": "bing12-grammar",
+      "competency": "bing12-preposition-of-time",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "I haven't seen him ____ last Monday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "for"
+        },
+        {
+          "id": "b",
+          "text": "since"
+        },
+        {
+          "id": "c",
+          "text": "during"
+        },
+        {
+          "id": "d",
+          "text": "ago"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Since is used with a specific starting point in time (last Monday).",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-011",
+      "chapter": "bing12-grammar",
+      "competency": "bing12-articles",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "My father is ____ honest man.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "b",
+          "text": "an"
+        },
+        {
+          "id": "c",
+          "text": "the"
+        },
+        {
+          "id": "d",
+          "text": "no article"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Honest begins with a vowel sound (the h is silent), so we use an.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-012",
+      "chapter": "bing12-grammar",
+      "competency": "bing12-conjunction",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "____ it was raining, they continued the match.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because"
+        },
+        {
+          "id": "b",
+          "text": "Although"
+        },
+        {
+          "id": "c",
+          "text": "So"
+        },
+        {
+          "id": "d",
+          "text": "Unless"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Although introduces a contrast: raining, but they still continued.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-013",
+      "chapter": "bing12-vocab",
+      "competency": "bing12-synonym",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "The word \"reduce\" is closest in meaning to ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "increase"
+        },
+        {
+          "id": "b",
+          "text": "decrease"
+        },
+        {
+          "id": "c",
+          "text": "collect"
+        },
+        {
+          "id": "d",
+          "text": "repeat"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Reduce means to make smaller or to decrease.",
+      "status": "draft"
+    },
+    {
+      "id": "BING12-014",
+      "chapter": "bing12-vocab",
+      "competency": "bing12-functional-text",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Notice: The library will be closed on Monday because of maintenance. It will reopen on Tuesday. What is the purpose of the notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To invite students to a competition"
+        },
+        {
+          "id": "b",
+          "text": "To inform that the library is temporarily closed"
+        },
+        {
+          "id": "c",
+          "text": "To announce new library books"
+        },
+        {
+          "id": "d",
+          "text": "To ask students to clean the library"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The notice informs readers that the library is closed on Monday and reopens on Tuesday.",
+      "status": "draft"
+    }
+  ]
+}

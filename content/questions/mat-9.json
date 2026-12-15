@@ -1,0 +1,729 @@
+{
+  "schema": 1,
+  "subject": "MAT",
+  "grade": 9,
+  "chapters": [
+    {
+      "id": "mat9-bilangan",
+      "title": "Bilangan, pangkat, dan persen"
+    },
+    {
+      "id": "mat9-aljabar",
+      "title": "Aljabar dan persamaan"
+    },
+    {
+      "id": "mat9-geometri",
+      "title": "Geometri dan pengukuran"
+    },
+    {
+      "id": "mat9-data",
+      "title": "Data dan peluang"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "mat9-sifat-bilangan-berpangkat",
+      "title": "Sifat bilangan berpangkat"
+    },
+    {
+      "id": "mat9-akar-kuadrat",
+      "title": "Akar kuadrat"
+    },
+    {
+      "id": "mat9-notasi-ilmiah",
+      "title": "Notasi ilmiah"
+    },
+    {
+      "id": "mat9-persen-dan-diskon",
+      "title": "Persen dan diskon"
+    },
+    {
+      "id": "mat9-persamaan-linear-satu-variabel",
+      "title": "Persamaan linear satu variabel"
+    },
+    {
+      "id": "mat9-sistem-persamaan-linear-dua-variabel",
+      "title": "Sistem persamaan linear dua variabel"
+    },
+    {
+      "id": "mat9-pola-bilangan",
+      "title": "Pola bilangan"
+    },
+    {
+      "id": "mat9-gradien-garis",
+      "title": "Gradien garis"
+    },
+    {
+      "id": "mat9-pertidaksamaan-linear",
+      "title": "Pertidaksamaan linear"
+    },
+    {
+      "id": "mat9-teorema-pythagoras",
+      "title": "Teorema Pythagoras"
+    },
+    {
+      "id": "mat9-volume-tabung",
+      "title": "Volume tabung"
+    },
+    {
+      "id": "mat9-luas-lingkaran",
+      "title": "Luas lingkaran"
+    },
+    {
+      "id": "mat9-kesebangunan",
+      "title": "Kesebangunan"
+    },
+    {
+      "id": "mat9-sudut-berpelurus",
+      "title": "Sudut berpelurus"
+    },
+    {
+      "id": "mat9-peluang-kejadian",
+      "title": "Peluang kejadian"
+    },
+    {
+      "id": "mat9-rata-rata",
+      "title": "Rata-rata"
+    }
+  ],
+  "groups": [],
+  "questions": [
+    {
+      "id": "MAT9-001",
+      "chapter": "mat9-bilangan",
+      "competency": "mat9-sifat-bilangan-berpangkat",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Hasil dari 2⁵ × 2³ adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "64"
+        },
+        {
+          "id": "b",
+          "text": "128"
+        },
+        {
+          "id": "c",
+          "text": "256"
+        },
+        {
+          "id": "d",
+          "text": "1.024"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Pangkat dijumlahkan saat basis sama: 2⁵ × 2³ = 2⁸ = 256.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-002",
+      "chapter": "mat9-bilangan",
+      "competency": "mat9-akar-kuadrat",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Nilai dari √144 + √81 adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "18"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "225"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "√144 = 12 dan √81 = 9. Jadi 12 + 9 = 21.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-003",
+      "chapter": "mat9-bilangan",
+      "competency": "mat9-notasi-ilmiah",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Bentuk notasi ilmiah dari 45.000.000 adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "4,5 × 10⁶"
+        },
+        {
+          "id": "b",
+          "text": "4,5 × 10⁷"
+        },
+        {
+          "id": "c",
+          "text": "45 × 10⁷"
+        },
+        {
+          "id": "d",
+          "text": "0,45 × 10⁷"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "45.000.000 = 4,5 × 10.000.000 = 4,5 × 10⁷.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-004",
+      "chapter": "mat9-bilangan",
+      "competency": "mat9-persen-dan-diskon",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Harga sebuah tas Rp200.000 dan mendapat diskon 25%. Harga yang harus dibayar adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rp25.000"
+        },
+        {
+          "id": "b",
+          "text": "Rp50.000"
+        },
+        {
+          "id": "c",
+          "text": "Rp150.000"
+        },
+        {
+          "id": "d",
+          "text": "Rp175.000"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Diskon = 25% × 200.000 = 50.000. Harga bayar = 200.000 − 50.000 = 150.000.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-005",
+      "chapter": "mat9-bilangan",
+      "competency": "mat9-sifat-bilangan-berpangkat",
+      "difficulty": "medium",
+      "type": "category",
+      "group": null,
+      "stem": "Tentukan apakah tiap pernyataan Benar atau Salah.",
+      "options": [
+        {
+          "id": "s1",
+          "text": "3⁰ = 1"
+        },
+        {
+          "id": "s2",
+          "text": "(−2)³ = 8"
+        },
+        {
+          "id": "s3",
+          "text": "10⁻¹ = 0,1"
+        }
+      ],
+      "answer": {
+        "s1": true,
+        "s2": false,
+        "s3": true
+      },
+      "explanation": "Bilangan apa pun (selain 0) berpangkat 0 sama dengan 1 (benar). (−2)³ = −8, bukan 8 (salah). 10⁻¹ = 1/10 = 0,1 (benar).",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-006",
+      "chapter": "mat9-aljabar",
+      "competency": "mat9-persamaan-linear-satu-variabel",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Nilai x yang memenuhi 3x + 5 = 20 adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "3x = 20 − 5 = 15. Jadi x = 15 ÷ 3 = 5.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-007",
+      "chapter": "mat9-aljabar",
+      "competency": "mat9-persamaan-linear-satu-variabel",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Nilai x yang memenuhi 2(x − 3) = 14 adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "17"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "x − 3 = 14 ÷ 2 = 7. Jadi x = 7 + 3 = 10.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-008",
+      "chapter": "mat9-aljabar",
+      "competency": "mat9-sistem-persamaan-linear-dua-variabel",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Diketahui x + y = 10 dan x − y = 4. Nilai dari x × y adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "21"
+        },
+        {
+          "id": "c",
+          "text": "28"
+        },
+        {
+          "id": "d",
+          "text": "40"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Jumlahkan kedua persamaan: 2x = 14, sehingga x = 7 dan y = 3. Jadi x × y = 21.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-009",
+      "chapter": "mat9-aljabar",
+      "competency": "mat9-pola-bilangan",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Pola bilangan: 3, 7, 11, 15, .... Suku ke-10 dari pola tersebut adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "36"
+        },
+        {
+          "id": "b",
+          "text": "39"
+        },
+        {
+          "id": "c",
+          "text": "43"
+        },
+        {
+          "id": "d",
+          "text": "47"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Beda tiap suku = 4. Suku ke-10 = 3 + (10 − 1) × 4 = 39.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-010",
+      "chapter": "mat9-aljabar",
+      "competency": "mat9-gradien-garis",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Gradien garis yang melalui titik (1, 2) dan (3, 8) adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Gradien = (8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-011",
+      "chapter": "mat9-aljabar",
+      "competency": "mat9-pertidaksamaan-linear",
+      "difficulty": "hard",
+      "type": "multi",
+      "group": null,
+      "stem": "Pertidaksamaan 2x − 1 > 7 dipenuhi oleh nilai x berikut. Pilih semua yang benar.",
+      "options": [
+        {
+          "id": "a",
+          "text": "x = 3"
+        },
+        {
+          "id": "b",
+          "text": "x = 4"
+        },
+        {
+          "id": "c",
+          "text": "x = 5"
+        },
+        {
+          "id": "d",
+          "text": "x = 6"
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "2x > 8, sehingga x > 4. Nilai yang lebih dari 4 adalah 5 dan 6. Nilai 4 tidak memenuhi karena 2(4) − 1 = 7, tidak lebih dari 7.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-012",
+      "chapter": "mat9-geometri",
+      "competency": "mat9-teorema-pythagoras",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Sebuah segitiga siku-siku memiliki sisi tegak 6 cm dan 8 cm. Panjang sisi miringnya adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "9 cm"
+        },
+        {
+          "id": "b",
+          "text": "10 cm"
+        },
+        {
+          "id": "c",
+          "text": "12 cm"
+        },
+        {
+          "id": "d",
+          "text": "14 cm"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Sisi miring = √(6² + 8²) = √100 = 10 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-013",
+      "chapter": "mat9-geometri",
+      "competency": "mat9-teorema-pythagoras",
+      "difficulty": "medium",
+      "type": "category",
+      "group": null,
+      "stem": "Tentukan apakah tiap pernyataan Benar atau Salah.",
+      "options": [
+        {
+          "id": "s1",
+          "text": "Sisi 3 cm, 4 cm, dan 5 cm membentuk segitiga siku-siku."
+        },
+        {
+          "id": "s2",
+          "text": "Sisi 6 cm, 8 cm, dan 12 cm membentuk segitiga siku-siku."
+        },
+        {
+          "id": "s3",
+          "text": "Sisi 9 cm, 12 cm, dan 15 cm membentuk segitiga siku-siku."
+        }
+      ],
+      "answer": {
+        "s1": true,
+        "s2": false,
+        "s3": true
+      },
+      "explanation": "3² + 4² = 25 = 5² (benar). 6² + 8² = 100, tetapi 12² = 144 (salah). 9² + 12² = 225 = 15² (benar).",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-014",
+      "chapter": "mat9-geometri",
+      "competency": "mat9-volume-tabung",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Tabung berjari-jari 7 cm dan tinggi 10 cm. Dengan π = 22/7, volumenya adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "154 cm³"
+        },
+        {
+          "id": "b",
+          "text": "440 cm³"
+        },
+        {
+          "id": "c",
+          "text": "1.540 cm³"
+        },
+        {
+          "id": "d",
+          "text": "6.160 cm³"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Volume = π × r² × t = 22/7 × 49 × 10 = 1.540 cm³.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-015",
+      "chapter": "mat9-geometri",
+      "competency": "mat9-luas-lingkaran",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Luas lingkaran berdiameter 14 cm (π = 22/7) adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "44 cm²"
+        },
+        {
+          "id": "b",
+          "text": "154 cm²"
+        },
+        {
+          "id": "c",
+          "text": "308 cm²"
+        },
+        {
+          "id": "d",
+          "text": "616 cm²"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Jari-jari = 14 ÷ 2 = 7 cm. Luas = 22/7 × 7 × 7 = 154 cm².",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-016",
+      "chapter": "mat9-geometri",
+      "competency": "mat9-kesebangunan",
+      "difficulty": "hard",
+      "type": "single",
+      "group": null,
+      "stem": "Segitiga ABC sebangun dengan segitiga DEF. Diketahui AB = 6 cm, DE = 9 cm, dan BC = 8 cm. Panjang EF adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 cm"
+        },
+        {
+          "id": "b",
+          "text": "12 cm"
+        },
+        {
+          "id": "c",
+          "text": "14 cm"
+        },
+        {
+          "id": "d",
+          "text": "16 cm"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Perbandingan sisi = DE : AB = 9 : 6 = 3 : 2. EF = BC × 3/2 = 8 × 3/2 = 12 cm.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-017",
+      "chapter": "mat9-geometri",
+      "competency": "mat9-sudut-berpelurus",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Dua sudut berpelurus besarnya (2x + 10)° dan (x + 20)°. Nilai x adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "40"
+        },
+        {
+          "id": "b",
+          "text": "50"
+        },
+        {
+          "id": "c",
+          "text": "60"
+        },
+        {
+          "id": "d",
+          "text": "70"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Berpelurus berarti jumlahnya 180°. 3x + 30 = 180, sehingga x = 50.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-018",
+      "chapter": "mat9-data",
+      "competency": "mat9-peluang-kejadian",
+      "difficulty": "easy",
+      "type": "single",
+      "group": null,
+      "stem": "Sebuah dadu dilempar satu kali. Peluang muncul mata dadu bilangan prima adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/6"
+        },
+        {
+          "id": "b",
+          "text": "1/3"
+        },
+        {
+          "id": "c",
+          "text": "1/2"
+        },
+        {
+          "id": "d",
+          "text": "2/3"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Bilangan prima pada dadu: 2, 3, 5 (3 kemungkinan dari 6). Peluang = 3/6 = 1/2.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-019",
+      "chapter": "mat9-data",
+      "competency": "mat9-rata-rata",
+      "difficulty": "hard",
+      "type": "single",
+      "group": null,
+      "stem": "Rata-rata lima nilai ulangan adalah 80. Jika ditambah satu nilai 92, rata-rata baru menjadi ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "80"
+        },
+        {
+          "id": "b",
+          "text": "81"
+        },
+        {
+          "id": "c",
+          "text": "82"
+        },
+        {
+          "id": "d",
+          "text": "86"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Jumlah lima nilai = 400. Jumlah baru = 400 + 92 = 492. Rata-rata baru = 492 ÷ 6 = 82.",
+      "status": "draft"
+    },
+    {
+      "id": "MAT9-020",
+      "chapter": "mat9-data",
+      "competency": "mat9-peluang-kejadian",
+      "difficulty": "medium",
+      "type": "single",
+      "group": null,
+      "stem": "Dua dadu dilempar bersamaan. Peluang jumlah kedua mata dadu sama dengan 7 adalah ....",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/12"
+        },
+        {
+          "id": "b",
+          "text": "1/9"
+        },
+        {
+          "id": "c",
+          "text": "1/6"
+        },
+        {
+          "id": "d",
+          "text": "7/36"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Pasangan berjumlah 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 pasangan dari 36. Peluang = 6/36 = 1/6.",
+      "status": "draft"
+    }
+  ]
+}

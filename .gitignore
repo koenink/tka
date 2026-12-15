@@ -1,0 +1,31 @@
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.log
+npm-debug.*
+yarn-error.log
+
+# Build native (dibuat oleh `expo prebuild`)
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekap rancangan aplikasi latihan TKA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#3A3FCF;font-weight:700}
+a:hover{color:#2A2E9E}
+button,input{font-family:inherit}
+.rt{font-family:'Inter',system-ui,sans-serif;color:#1B1D2A}
+.ph{width:300px;height:620px;flex:none;border:6px solid #1B1D2A;border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:12px;line-height:1.4}
+.sc{flex:1;min-height:0;padding:20px 16px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.h1{font-size:19px;font-weight:700;line-height:1.2;margin:0}
+.h2{font-size:13px;font-weight:700;line-height:1.3;margin:0}
+.mu{color:#5B6070}
+.sm{font-size:11px}
+.cd{border:1px solid #DDE0EA;border-radius:14px;padding:12px;background:#fff}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;background:#3A3FCF;color:#fff;font-size:14px;font-weight:700;padding:0 14px}
+.bt2{background:#fff;color:#3A3FCF;border:1.5px solid #3A3FCF}
+.bt3{background:#fff;color:#1B1D2A;border:1.5px solid #DDE0EA}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#5B6070}
+.fld input{height:44px;border:1.5px solid #DDE0EA;border-radius:10px;padding:0 12px;font-size:13px;color:#1B1D2A;background:#fff}
+.seg{display:flex;background:#EEF0F6;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;font-size:12px;font-weight:600;color:#5B6070}
+.seg button.on{background:#fff;color:#1B1D2A;box-shadow:0 1px 2px rgba(27,29,42,.2)}
+.nav{display:flex;border-top:1px solid #DDE0EA;padding:2px 4px 6px;background:#fff}
+.nav button{flex:1;min-height:46px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:600;color:#5B6070}
+.nav button.on{color:#3A3FCF}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:6px;border-radius:3px;background:#E6E8F0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:#3A3FCF}
+.tg{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:12px;font-size:11px;font-weight:600;background:#EEF0F6;color:#1B1D2A}
+.cp{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #DDE0EA;background:#fff;font-size:12px;font-weight:600;color:#1B1D2A}
+.cp.on{background:#3A3FCF;border-color:#3A3FCF;color:#fff}
+.kl{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;border:1.5px solid #DDE0EA;border-radius:14px;background:#fff;padding:8px 12px;text-align:left;color:#1B1D2A;font-size:12px}
+.kl.sel{border:2px solid #3A3FCF;background:#E8E9FB}
+.kl .gb{width:34px;height:34px;border-radius:10px;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.kl .tx{flex:1;display:flex;flex-direction:column;gap:1px}
+.kl .rd{width:18px;height:18px;border-radius:9px;border:2px solid #9AA0B4;flex:none}
+.kl.sel .rd{border:5px solid #3A3FCF;background:#fff}
+.op{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:1.5px solid #DDE0EA;border-radius:12px;background:#fff;padding:0 12px;font-size:14px;font-weight:600;color:#1B1D2A;text-align:left}
+.op .lt{width:26px;height:26px;border-radius:13px;background:#EEF0F6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.op.sel{border:2px solid #3A3FCF;background:#E8E9FB}
+.op.sel .lt{background:#3A3FCF;color:#fff}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;border:1.5px solid #DDE0EA;border-radius:12px;padding:0 12px;font-size:13px;font-weight:500}
+.ck input{width:20px;height:20px;accent-color:#3A3FCF;margin:0;flex:none}
+.nm{min-height:40px;border-radius:10px;border:1.5px solid transparent;background:#EEF0F6;font-size:12px;font-weight:700;color:#1B1D2A}
+.nm.dn{background:#3A3FCF;color:#fff}
+.nm.cu{background:#fff;border-color:#3A3FCF;color:#3A3FCF}
+.nm.fl{background:#FDEFD6;border-color:#A85400;color:#8A4B00}
+.mr{display:grid;grid-template-columns:104px 1fr 40px;align-items:center;gap:8px;min-height:28px}
+.un{display:flex;flex-direction:column;gap:12px;width:300px;flex:none}
+.lb{display:flex;gap:10px;align-items:flex-start;height:44px}
+.lb b{display:block;font-size:16px;line-height:1.25}
+.lb small{display:block;font-size:12px;color:#5B6070;line-height:1.3}
+.no{width:28px;height:28px;border-radius:14px;background:#1B1D2A;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.sb{width:34px;height:34px;border-radius:10px;background:#3A3FCF;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.rk{display:grid;grid-template-columns:24px 30px 1fr auto;align-items:center;gap:8px;min-height:44px;padding:0 4px}
+.av{width:30px;height:30px;border-radius:15px;background:#E8E9FB;color:#3A3FCF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ft li{margin:0 0 10px;font-size:17px;line-height:1.45}
+
+body{background:#F3F4F9;overflow:auto}
+</style>
+</head>
+<body>
+<div class="rt" style="width:2100px;height:2240px;background:#F3F4F9;padding:64px 60px;display:flex;flex-direction:column;gap:44px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:56px;line-height:1.05;font-weight:800">Rekap Rancangan Aplikasi Latihan TKA</h1>
+<p style="margin:0;font-size:22px;color:#5B6070">Persiapan Tes Kemampuan Akademik untuk kelas 6, 9, dan 12 · 12 layar mobile · nama aplikasi masih sementara</p>
+</div>
+<div style="display:flex;gap:12px;align-items:center;flex:none">
+<span style="display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1px solid #DDE0EA;font-size:15px;font-weight:600"><span style="width:12px;height:12px;border-radius:6px;background:#0E7C7B"></span>Kelas 6 · SD/MI</span>
+<span style="display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1px solid #DDE0EA;font-size:15px;font-weight:600"><span style="width:12px;height:12px;border-radius:6px;background:#A85400"></span>Kelas 9 · SMP/MTs</span>
+<span style="display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1px solid #DDE0EA;font-size:15px;font-weight:600"><span style="width:12px;height:12px;border-radius:6px;background:#3A3FCF"></span>Kelas 12 · SMA/SMK/MA</span>
+<span style="display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:#1B1D2A;color:#fff;font-size:15px;font-weight:600">Draf 1 · 7 Nov 2026</span>
+</div>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:14px">
+<span class="sb">A</span>
+<h2 style="margin:0;font-size:26px;font-weight:700">Mulai &amp; berlatih</h2>
+<span style="font-size:17px;color:#5B6070">Daftar → pilih kelas → beranda → bab → soal → pembahasan</span>
+</div>
+<div style="display:flex;justify-content:space-between;gap:36px">
+
+<!-- 1 Masuk & daftar -->
+<div class="un">
+<div class="lb"><span class="no">1</span><div><b>Masuk &amp; daftar</b><small>Email atau Google, pilih peran</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="width:28px;height:28px;border-radius:8px;background:#3A3FCF;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<b style="font-size:14px">Latihan TKA</b>
+</div>
+<div><h3 class="h1">Buat akun barumu</h3><p class="mu" style="margin:4px 0 0">Berlatih untuk TKA kelas 6, 9, dan 12.</p></div>
+<div class="seg" role="group" aria-label="Daftar sebagai"><button type="button" class="on">Siswa</button><button type="button">Guru</button><button type="button">Orang tua</button></div>
+<label class="fld">Nama panggilan<input type="text" placeholder="Nama panggilan"></label>
+<label class="fld">Email<input type="email" placeholder="nama@email.com"></label>
+<label class="fld">Kata sandi<input type="password" placeholder="Minimal 8 karakter"></label>
+<button type="button" class="btn">Daftar</button>
+<div class="mu sm" style="text-align:center">atau</div>
+<button type="button" class="btn bt3">Lanjut dengan Google</button>
+<p class="mu sm" style="margin:0">Siswa di bawah 13 tahun memerlukan persetujuan orang tua sebelum akun aktif.</p>
+<p class="sm" style="margin:0;text-align:center">Sudah punya akun? <a href="#">Masuk</a></p>
+</div></div>
+</div>
+
+<!-- 2 Pilih kelas -->
+<div class="un">
+<div class="lb"><span class="no">2</span><div><b>Pilih kelas &amp; mapel</b><small>Kelas 6, 9, atau 12 + paket mapel</small></div></div>
+<div class="ph"><div class="sc">
+<div><h3 class="h1">Kamu kelas berapa?</h3><p class="mu" style="margin:4px 0 0">Soal disesuaikan dengan TKA jenjangmu.</p></div>
+<button type="button" class="kl"><span class="gb" style="background:#0E7C7B">6</span><span class="tx"><b style="font-size:13px">Kelas 6 · SD/MI</b><span class="mu sm">Bahasa Indonesia · Matematika</span></span><span class="rd"></span></button>
+<button type="button" class="kl"><span class="gb" style="background:#A85400">9</span><span class="tx"><b style="font-size:13px">Kelas 9 · SMP/MTs</b><span class="mu sm">Bahasa Indonesia · Matematika</span></span><span class="rd"></span></button>
+<button type="button" class="kl sel"><span class="gb" style="background:#3A3FCF">12</span><span class="tx"><b style="font-size:13px">Kelas 12 · SMA/SMK/MA</b><span class="mu sm">3 mapel wajib + 2 mapel pilihan</span></span><span class="rd"></span></button>
+<div class="cd" style="padding:10px 12px;background:#F7F8FC">
+<b class="h2">Mapel wajib kelas 12</b>
+<div class="mu sm" style="margin-top:2px">Bahasa Indonesia · Matematika · Bahasa Inggris</div>
+</div>
+<div><b class="h2">Pilih 2 mapel pilihan</b>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+<button type="button" class="cp on">Fisika</button><button type="button" class="cp on">Biologi</button><button type="button" class="cp">Sosiologi</button><button type="button" class="cp">Sejarah</button><button type="button" class="cp">Bahasa Jepang</button>
+</div>
+<div style="margin-top:8px"><a href="#" class="sm">Lihat semua mapel pilihan</a></div>
+</div>
+<button type="button" class="btn" style="margin-top:auto">Simpan &amp; lanjut</button>
+</div></div>
+</div>
+
+<!-- 3 Beranda -->
+<div class="un">
+<div class="lb"><span class="no">3</span><div><b>Beranda</b><small>Lanjutkan, progres mapel, kuis harian</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<div><h3 class="h1">Halo, Bintang</h3><div class="mu sm">Kelas 12 · Fisika + Biologi</div></div>
+<span class="tg" style="background:#FDEFD6;color:#8A4B00">7 hari beruntun</span>
+</div>
+<div style="background:#3A3FCF;color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:11px;font-weight:600;color:#E8E9FB">Lanjutkan latihan</div>
+<b style="font-size:15px">Matematika · Peluang</b>
+<div class="bar" style="background:rgba(255,255,255,.3)"><i style="width:60%;background:#fff"></i></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:#E8E9FB">18 dari 30 soal</span><button type="button" class="btn" style="width:auto;background:#fff;color:#3A3FCF;padding:0 20px">Lanjut</button></div>
+</div>
+<b class="h2">Progres mapel</b>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div class="mr"><span class="sm" style="font-weight:600">Matematika</span><div class="bar"><i style="width:72%"></i></div><span class="sm mu" style="text-align:right">72%</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Bahasa Indonesia</span><div class="bar"><i style="width:64%"></i></div><span class="sm mu" style="text-align:right">64%</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Bahasa Inggris</span><div class="bar"><i style="width:58%"></i></div><span class="sm mu" style="text-align:right">58%</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Fisika</span><div class="bar"><i style="width:41%"></i></div><span class="sm mu" style="text-align:right">41%</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Biologi</span><div class="bar"><i style="width:33%"></i></div><span class="sm mu" style="text-align:right">33%</span></div>
+</div>
+<div style="display:flex;gap:8px">
+<div class="cd" style="flex:1;padding:10px"><b class="h2">Kuis harian</b><div class="mu sm">10 soal · sekitar 10 menit</div></div>
+<div class="cd" style="flex:1;padding:10px"><b class="h2">Simulasi TKA</b><div class="mu sm">Paket 1 · berwaktu</div></div>
+</div>
+</div>
+<nav class="nav" aria-label="Navigasi utama">
+<button type="button" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13v18H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg><span>Latihan</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Statistik</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><span>Peringkat</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
+</nav>
+</div>
+</div>
+
+<!-- 4 Daftar bab -->
+<div class="un">
+<div class="lb"><span class="no">4</span><div><b>Latihan per bab</b><small>Bab, progres, remedial, kuis harian</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<div><h3 class="h1">Matematika</h3><div class="mu sm">Kelas 12 · 5 bab</div></div>
+<button type="button" class="cp">Ganti mapel</button>
+</div>
+<div class="seg" role="group" aria-label="Jenis latihan"><button type="button" class="on">Per bab</button><button type="button">Remedial</button><button type="button">Kuis harian</button></div>
+<div class="cd" style="padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px"><b class="h2">Bilangan &amp; Aljabar</b><span class="sm" style="color:#1E7B4F;font-weight:700">Selesai</span></div><div class="bar" style="margin:6px 0 4px"><i style="width:100%;background:#1E7B4F"></i></div><div class="mu sm">30 dari 30 soal</div></div>
+<div class="cd" style="padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px"><b class="h2">Fungsi</b><span class="sm mu" style="font-weight:700">Berjalan</span></div><div class="bar" style="margin:6px 0 4px"><i style="width:80%"></i></div><div class="mu sm">24 dari 30 soal</div></div>
+<div class="cd" style="padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px"><b class="h2">Geometri</b><span class="sm mu" style="font-weight:700">Berjalan</span></div><div class="bar" style="margin:6px 0 4px"><i style="width:50%"></i></div><div class="mu sm">15 dari 30 soal</div></div>
+<div class="cd" style="padding:8px 12px;border:2px solid #3A3FCF;background:#E8E9FB"><div style="display:flex;justify-content:space-between;gap:8px"><b class="h2">Peluang</b><span class="sm" style="color:#3A3FCF;font-weight:700">Sedang dikerjakan</span></div><div class="bar" style="margin:6px 0 4px;background:#fff"><i style="width:60%"></i></div><div class="mu sm">18 dari 30 soal</div></div>
+<div class="cd" style="padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px"><b class="h2">Statistika</b><span class="sm mu" style="font-weight:700">Belum dimulai</span></div><div class="bar" style="margin:6px 0 4px"><i style="width:0%"></i></div><div class="mu sm">0 dari 30 soal</div></div>
+</div>
+<nav class="nav" aria-label="Navigasi utama">
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+<button type="button" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13v18H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg><span>Latihan</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Statistik</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><span>Peringkat</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
+</nav>
+</div>
+</div>
+
+<!-- 5 Latihan soal -->
+<div class="un">
+<div class="lb"><span class="no">5</span><div><b>Latihan soal</b><small>Tanpa timer, pembahasan langsung</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" aria-label="Tutup latihan" style="width:44px;height:44px;border:0;background:#EEF0F6;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1B1D2A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div style="flex:1"><div class="h2">Matematika · Peluang</div><div class="mu sm">Soal 4 dari 10</div></div>
+<span class="tg">Tanpa timer</span>
+</div>
+<div class="bar"><i style="width:40%"></i></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tg">Soal tunggal</span><span class="tg">Pilihan ganda</span><span class="tg" style="background:#DDF3E7;color:#1E7B4F">Mudah</span></div>
+<p style="font-size:14px;font-weight:600;line-height:1.5;margin:4px 0 2px">Sebuah kantong berisi 5 bola merah dan 3 bola biru. Satu bola diambil secara acak. Berapa peluang bahwa bola yang terambil berwarna biru?</p>
+<button type="button" class="op"><span class="lt">A</span>3/8</button>
+<button type="button" class="op"><span class="lt">B</span>5/8</button>
+<button type="button" class="op sel"><span class="lt">C</span>3/5</button>
+<button type="button" class="op"><span class="lt">D</span>5/3</button>
+<div style="display:flex;gap:8px;margin-top:auto">
+<button type="button" class="btn bt3" style="width:96px">Tandai</button>
+<button type="button" class="btn" style="flex:1">Periksa jawaban</button>
+</div>
+</div></div>
+</div>
+
+<!-- 6 Pembahasan -->
+<div class="un">
+<div class="lb"><span class="no">6</span><div><b>Pembahasan</b><small>Langkah, kompetensi, simpan ke remedial</small></div></div>
+<div class="ph"><div class="sc">
+<div style="background:#FBE3E1;border-radius:14px;padding:12px 14px">
+<b style="font-size:15px;color:#B3261E">Belum tepat</b>
+<div style="font-size:12px;margin-top:2px">Jawabanmu: C · Jawaban benar: A (3/8)</div>
+</div>
+<div class="cd">
+<b class="h2">Pembahasan</b>
+<ol style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.5">
+<li>Jumlah semua bola: 5 + 3 = 8.</li>
+<li>Banyak bola biru: 3.</li>
+<li>Peluang = bola biru ÷ semua bola = 3/8, jadi jawaban A.</li>
+</ol>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tg">Peluang kejadian sederhana</span><span class="tg">Waktu 42 detik</span><span class="tg" style="background:#DDF3E7;color:#1E7B4F">Mudah</span></div>
+<div class="cd" style="background:#E8E9FB;border-color:#E8E9FB"><b class="h2" style="color:#2A2E9E">Ingat rumusnya</b><div style="font-size:12px;margin-top:2px">Peluang = hasil yang diinginkan ÷ semua kemungkinan hasil.</div></div>
+<button type="button" class="btn" style="margin-top:auto">Soal berikutnya</button>
+<button type="button" class="btn bt2">Simpan ke remedial</button>
+</div></div>
+</div>
+
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:14px">
+<span class="sb" style="background:#0E7C7B">B</span>
+<h2 style="margin:0;font-size:26px;font-weight:700">Simulasi, pantau &amp; bandingkan</h2>
+<span style="font-size:17px;color:#5B6070">Simulasi berwaktu → hasil → statistik → peringkat → profil → pantauan orang tua/guru</span>
+</div>
+<div style="display:flex;justify-content:space-between;gap:36px">
+
+<!-- 7 Simulasi -->
+<div class="un">
+<div class="lb"><span class="no" style="background:#0E7C7B">7</span><div><b>Simulasi TKA</b><small>Berwaktu, soal grup, multi-jawaban</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<div><div class="h2">Simulasi TKA · Matematika</div><div class="mu sm">Soal grup 7–8 · multi-jawaban</div></div>
+<span class="tg" style="background:#1B1D2A;color:#fff;min-height:30px;font-size:12px">58:12</span>
+</div>
+<div class="cd" style="background:#F7F8FC;padding:10px 12px">
+<div class="mu sm" style="font-weight:600">Teks soal grup</div>
+<div style="font-size:12px;margin:2px 0 6px">Nilai 5 siswa: 70, 80, 80, 90, 100.</div>
+<b style="font-size:13px">Pilih semua pernyataan yang benar.</b>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label class="ck"><input type="checkbox" checked>Rata-rata nilai adalah 84.</label>
+<label class="ck"><input type="checkbox">Median nilai adalah 90.</label>
+<label class="ck"><input type="checkbox" checked>Modus nilai adalah 80.</label>
+<label class="ck"><input type="checkbox">Jangkauan data adalah 20.</label>
+</div>
+<b class="h2">Navigasi soal</b>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+<button type="button" class="nm dn" aria-label="Soal 1, terjawab">1</button>
+<button type="button" class="nm dn" aria-label="Soal 2, terjawab">2</button>
+<button type="button" class="nm fl" aria-label="Soal 3, ragu">3</button>
+<button type="button" class="nm dn" aria-label="Soal 4, terjawab">4</button>
+<button type="button" class="nm dn" aria-label="Soal 5, terjawab">5</button>
+<button type="button" class="nm" aria-label="Soal 6, belum dijawab">6</button>
+<button type="button" class="nm cu" aria-label="Soal 7, sedang dikerjakan">7</button>
+<button type="button" class="nm" aria-label="Soal 8, belum dijawab">8</button>
+<button type="button" class="nm" aria-label="Soal 9, belum dijawab">9</button>
+<button type="button" class="nm" aria-label="Soal 10, belum dijawab">10</button>
+</div>
+<div class="mu" style="font-size:10px;display:flex;gap:10px;flex-wrap:wrap"><span>Biru penuh: terjawab</span><span>Kuning: ragu</span><span>Abu: belum</span></div>
+<div style="display:flex;gap:8px;margin-top:auto">
+<button type="button" class="btn bt3" style="flex:1">Sebelumnya</button>
+<button type="button" class="btn" style="flex:1">Berikutnya</button>
+</div>
+</div></div>
+</div>
+
+<!-- 8 Hasil -->
+<div class="un">
+<div class="lb"><span class="no" style="background:#0E7C7B">8</span><div><b>Hasil simulasi</b><small>Skor, per mapel, kompetensi, remedial</small></div></div>
+<div class="ph"><div class="sc">
+<div><h3 class="h1">Hasil simulasi</h3><div class="mu sm">Simulasi TKA · Paket 1</div></div>
+<div style="background:#3A3FCF;color:#fff;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;min-width:84px"><b style="font-size:44px;line-height:1">78</b><span style="font-size:11px;color:#E8E9FB">dari 100</span></div>
+<div style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:#fff"><span>Benar: 39</span><span>Salah: 9</span><span>Kosong: 2</span><span style="color:#E8E9FB;font-size:11px">Rata-rata 54 dtk/soal</span></div>
+</div>
+<b class="h2">Skor per mapel</b>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div class="mr"><span class="sm" style="font-weight:600">Matematika</span><div class="bar"><i style="width:72%"></i></div><span class="sm mu" style="text-align:right">72</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Bahasa Indonesia</span><div class="bar"><i style="width:85%"></i></div><span class="sm mu" style="text-align:right">85</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Bahasa Inggris</span><div class="bar"><i style="width:76%"></i></div><span class="sm mu" style="text-align:right">76</span></div>
+</div>
+<div class="cd" style="background:#DDF3E7;border-color:#DDF3E7;padding:10px 12px"><b class="h2" style="color:#1E7B4F">Terkuat</b><div style="font-size:12px">Statistika · 88% benar</div></div>
+<div class="cd" style="background:#FDEFD6;border-color:#FDEFD6;padding:10px 12px"><b class="h2" style="color:#8A4B00">Perlu dilatih</b><div style="font-size:12px">Peluang · 45% benar</div></div>
+<button type="button" class="btn" style="margin-top:auto">Lihat pembahasan</button>
+<button type="button" class="btn bt2">Buat latihan remedial</button>
+</div></div>
+</div>
+
+<!-- 9 Statistik -->
+<div class="un">
+<div class="lb"><span class="no" style="background:#0E7C7B">9</span><div><b>Dashboard statistik</b><small>Tren skor, peta kekuatan &amp; kelemahan</small></div></div>
+<div class="ph"><div class="sc">
+<div><h3 class="h1">Statistikmu</h3><div class="mu sm">Matematika · Kelas 12</div></div>
+<div class="seg" role="group" aria-label="Periode"><button type="button">7 hari</button><button type="button" class="on">30 hari</button><button type="button">Semua</button></div>
+<div class="cd" style="padding:10px 12px">
+<b class="h2">Skor rata-rata per minggu</b>
+<svg viewBox="0 0 260 104" width="236" height="94" style="display:block;margin-top:4px" role="img" aria-label="Grafik naik dari 58 di minggu 1 menjadi 78 di minggu 6">
+<g stroke="#E6E8F0" stroke-width="1"><line x1="24" y1="10" x2="256" y2="10"/><line x1="24" y1="50" x2="256" y2="50"/><line x1="24" y1="90" x2="256" y2="90"/></g>
+<g font-size="9" fill="#5B6070"><text x="0" y="13">90</text><text x="0" y="53">70</text><text x="0" y="93">50</text></g>
+<polyline points="36,74 77,66 118,58 159,62 200,46 241,34" fill="none" stroke="#3A3FCF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#3A3FCF"><circle cx="36" cy="74" r="3.5"/><circle cx="77" cy="66" r="3.5"/><circle cx="118" cy="58" r="3.5"/><circle cx="159" cy="62" r="3.5"/><circle cx="200" cy="46" r="3.5"/><circle cx="241" cy="34" r="3.5"/></g>
+<text x="241" y="25" font-size="10" font-weight="700" fill="#3A3FCF" text-anchor="middle">78</text>
+<g font-size="9" fill="#5B6070" text-anchor="middle"><text x="36" y="102">M1</text><text x="77" y="102">M2</text><text x="118" y="102">M3</text><text x="159" y="102">M4</text><text x="200" y="102">M5</text><text x="241" y="102">M6</text></g>
+</svg>
+</div>
+<div class="cd" style="padding:10px 12px">
+<b class="h2">Peta kompetensi</b>
+<div style="display:flex;flex-direction:column;margin-top:4px">
+<div class="mr"><span class="sm" style="font-weight:600">Statistika</span><div class="bar"><i style="width:88%;background:#1E7B4F"></i></div><span class="sm" style="text-align:right;color:#1E7B4F;font-weight:700">88</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Bilangan &amp; Aljabar</span><div class="bar"><i style="width:74%"></i></div><span class="sm mu" style="text-align:right">74</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Geometri</span><div class="bar"><i style="width:61%"></i></div><span class="sm mu" style="text-align:right">61</span></div>
+<div class="mr"><span class="sm" style="font-weight:600">Peluang · fokus</span><div class="bar"><i style="width:45%;background:#A85400"></i></div><span class="sm" style="text-align:right;color:#8A4B00;font-weight:700">45</span></div>
+</div>
+</div>
+<div style="display:flex;gap:8px">
+<div class="cd" style="flex:1;padding:8px;text-align:center"><b style="font-size:16px">482</b><div class="mu" style="font-size:10px">Soal dikerjakan</div></div>
+<div class="cd" style="flex:1;padding:8px;text-align:center"><b style="font-size:16px">71%</b><div class="mu" style="font-size:10px">Akurasi</div></div>
+<div class="cd" style="flex:1;padding:8px;text-align:center"><b style="font-size:16px">54 dtk</b><div class="mu" style="font-size:10px">Waktu per soal</div></div>
+</div>
+</div>
+<nav class="nav" aria-label="Navigasi utama">
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13v18H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg><span>Latihan</span></button>
+<button type="button" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Statistik</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><span>Peringkat</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
+</nav>
+</div>
+</div>
+
+<!-- 10 Peringkat -->
+<div class="un">
+<div class="lb"><span class="no" style="background:#0E7C7B">10</span><div><b>Peringkat</b><small>Per kelas, mapel, sekolah; nama inisial</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<div><h3 class="h1">Peringkat</h3><div class="mu sm">Kelas 12 · poin tertimbang</div></div>
+<span class="tg">Mingguan</span>
+</div>
+<div class="seg" role="group" aria-label="Lingkup peringkat"><button type="button" class="on">Semua mapel</button><button type="button">Matematika</button><button type="button">Sekolah</button></div>
+<div style="display:flex;flex-direction:column">
+<div class="rk"><b style="color:#3A3FCF">1</b><span class="av">RK</span><span style="font-weight:600;font-size:13px">Rafa K.</span><b style="font-size:13px">2.480</b></div>
+<div class="rk"><b style="color:#3A3FCF">2</b><span class="av">SM</span><span style="font-weight:600;font-size:13px">Salsa M.</span><b style="font-size:13px">2.415</b></div>
+<div class="rk"><b style="color:#3A3FCF">3</b><span class="av">BA</span><span style="font-weight:600;font-size:13px">Bima A.</span><b style="font-size:13px">2.390</b></div>
+<div class="rk"><b class="mu">4</b><span class="av" style="background:#EEF0F6;color:#5B6070">NP</span><span style="font-weight:600;font-size:13px">Nadia P.</span><b style="font-size:13px">2.310</b></div>
+<div class="rk"><b class="mu">5</b><span class="av" style="background:#EEF0F6;color:#5B6070">DR</span><span style="font-weight:600;font-size:13px">Dimas R.</span><b style="font-size:13px">2.275</b></div>
+</div>
+<div class="mu" style="text-align:center;letter-spacing:2px;line-height:1">···</div>
+<div class="rk" style="background:#E8E9FB;border:2px solid #3A3FCF;border-radius:12px;min-height:50px;padding:0 10px"><b style="color:#3A3FCF">128</b><span class="av" style="background:#3A3FCF;color:#fff">BS</span><span style="font-weight:700;font-size:13px">Bintang S. (kamu)</span><b style="font-size:13px">1.240</b></div>
+<p class="mu sm" style="margin:0">Poin dihitung dari skor tertimbang kesulitan soal dan konsistensi belajar. Nama tampil sebagai inisial; atur di Profil.</p>
+</div>
+<nav class="nav" aria-label="Navigasi utama">
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13v18H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg><span>Latihan</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Statistik</span></button>
+<button type="button" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><span>Peringkat</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
+</nav>
+</div>
+</div>
+
+<!-- 11 Profil -->
+<div class="un">
+<div class="lb"><span class="no" style="background:#0E7C7B">11</span><div><b>Profil &amp; lencana</b><small>Target harian, lencana, privasi</small></div></div>
+<div class="ph"><div class="sc">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:56px;height:56px;border-radius:28px;background:#3A3FCF;color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">BS</span>
+<div><h3 class="h1">Bintang S.</h3><div class="mu sm">Kelas 12 · SMA Contoh</div></div>
+</div>
+<div class="cd">
+<div style="display:flex;justify-content:space-between"><b class="h2">Target harian</b><span class="sm mu">24 dari 30 soal</span></div>
+<div class="bar" style="margin-top:8px"><i style="width:80%"></i></div>
+</div>
+<b class="h2">Lencana</b>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="width:44px;height:44px;border-radius:22px;background:#FDEFD6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8A4B00" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span style="font-size:10px;font-weight:600">7 hari beruntun</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="width:44px;height:44px;border-radius:22px;background:#DDF3E7;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1E7B4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="font-size:10px;font-weight:600">1 bab selesai</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="width:44px;height:44px;border-radius:22px;background:#E8E9FB;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3A3FCF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg></span><span style="font-size:10px;font-weight:600">Simulasi pertama</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="width:44px;height:44px;border-radius:22px;background:#EEF0F6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#5B6070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mu" style="font-size:10px;font-weight:600">500 soal · terkunci</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="width:44px;height:44px;border-radius:22px;background:#EEF0F6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#5B6070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mu" style="font-size:10px;font-weight:600">Akurasi 80% · terkunci</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="width:44px;height:44px;border-radius:22px;background:#EEF0F6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#5B6070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mu" style="font-size:10px;font-weight:600">30 hari · terkunci</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid #DDE0EA"><span style="font-size:12px;font-weight:600">Tampilkan nama di peringkat</span><button type="button" role="switch" aria-checked="true" aria-label="Tampilkan nama di peringkat" style="width:52px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:24px;border-radius:12px;background:#3A3FCF;position:relative;display:block"><span style="position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid #DDE0EA"><span style="font-size:12px;font-weight:600">Pengingat belajar harian</span><button type="button" role="switch" aria-checked="false" aria-label="Pengingat belajar harian" style="width:52px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:24px;border-radius:12px;background:#9AA0B4;position:relative;display:block"><span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:9px;background:#fff"></span></span></button></div>
+</div>
+<nav class="nav" aria-label="Navigasi utama">
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Beranda</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13v18H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg><span>Latihan</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Statistik</span></button>
+<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4M8 20h8"/></svg><span>Peringkat</span></button>
+<button type="button" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
+</nav>
+</div>
+</div>
+
+<!-- 12 Orang tua / guru -->
+<div class="un">
+<div class="lb"><span class="no" style="background:#0E7C7B">12</span><div><b>Pantauan orang tua &amp; guru</b><small>Laporan mingguan anak atau kelas</small></div></div>
+<div class="ph"><div class="sc">
+<div><h3 class="h1">Pantau belajar</h3><div class="mu sm">Ringkasan minggu ini</div></div>
+<div class="seg" role="group" aria-label="Tampilan"><button type="button" class="on">Orang tua</button><button type="button">Guru</button></div>
+<div class="cd" style="padding:10px 12px">
+<div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:34px;height:34px;border-radius:17px">BS</span><div style="flex:1"><b class="h2">Bintang S. · Kelas 12</b><div class="mu sm">Belajar 4 j 20 m minggu ini</div></div></div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;height:56px;margin-top:10px;padding:0 4px">
+<span style="width:24px;height:30px;border-radius:4px;background:#3A3FCF"></span><span style="width:24px;height:44px;border-radius:4px;background:#3A3FCF"></span><span style="width:24px;height:18px;border-radius:4px;background:#3A3FCF"></span><span style="width:24px;height:50px;border-radius:4px;background:#3A3FCF"></span><span style="width:24px;height:34px;border-radius:4px;background:#3A3FCF"></span><span style="width:24px;height:56px;border-radius:4px;background:#3A3FCF"></span><span style="width:24px;height:24px;border-radius:4px;background:#3A3FCF"></span>
+</div>
+<div class="mu" style="display:flex;justify-content:space-between;font-size:10px;margin-top:4px;padding:0 4px"><span style="width:24px;text-align:center">Sen</span><span style="width:24px;text-align:center">Sel</span><span style="width:24px;text-align:center">Rab</span><span style="width:24px;text-align:center">Kam</span><span style="width:24px;text-align:center">Jum</span><span style="width:24px;text-align:center">Sab</span><span style="width:24px;text-align:center">Min</span></div>
+</div>
+<div class="cd" style="background:#FDEFD6;border-color:#FDEFD6;padding:10px 12px"><b class="h2" style="color:#8A4B00">Perlu didampingi</b><div style="font-size:12px;margin-top:2px">Peluang · Geometri</div></div>
+<div class="cd" style="padding:10px 12px">
+<b class="h2">Tampilan guru · Kelas 12 IPA-1</b>
+<div style="display:flex;flex-direction:column;margin-top:4px;font-size:12px">
+<div style="display:flex;justify-content:space-between;min-height:24px;align-items:center"><span>Rafa K.</span><span class="mu">Skor 82 · aktif</span></div>
+<div style="display:flex;justify-content:space-between;min-height:24px;align-items:center"><span>Salsa M.</span><span class="mu">Skor 79 · aktif</span></div>
+<div style="display:flex;justify-content:space-between;min-height:24px;align-items:center"><span>Dimas R.</span><span style="color:#8A4B00;font-weight:600">Skor 51 · 5 hari tidak aktif</span></div>
+</div>
+</div>
+<button type="button" class="btn" style="margin-top:auto">Bagikan laporan mingguan</button>
+</div></div>
+</div>
+
+</div>
+</section>
+
+<footer style="display:flex;flex-direction:column;gap:16px;flex:1;min-height:0">
+<div style="display:flex;gap:36px;flex:1;min-height:0">
+<div style="flex:1;background:#fff;border:1px solid #DDE0EA;border-radius:20px;padding:26px 30px" class="ft">
+<h3 style="margin:0 0 14px;font-size:22px;font-weight:700">Cakupan TKA</h3>
+<ul style="margin:0;padding-left:20px">
+<li>Kelas 6 &amp; 9: Bahasa Indonesia dan Matematika, keduanya wajib.</li>
+<li>Kelas 12: Bahasa Indonesia, Matematika, Bahasa Inggris, plus 2 mapel pilihan.</li>
+<li>Bentuk soal: pilihan ganda, multi-jawaban, kategori; soal tunggal dan soal grup.</li>
+<li>Mode: latihan bab, kuis harian, remedial, simulasi berwaktu.</li>
+</ul>
+</div>
+<div style="flex:1;background:#fff;border:1px solid #DDE0EA;border-radius:20px;padding:26px 30px" class="ft">
+<h3 style="margin:0 0 14px;font-size:22px;font-weight:700">Aturan produk</h3>
+<ul style="margin:0;padding-left:20px">
+<li>Peringkat per kelas dan mapel; nama tampil sebagai inisial atau nama samaran.</li>
+<li>Skor tertimbang kesulitan; urutan soal dan opsi diacak (anti-curang).</li>
+<li>Siswa di bawah 13 tahun: persetujuan orang tua (UU PDP).</li>
+<li>Soal orisinal berdasarkan kisi-kisi dan ditelaah guru, bukan salinan soal resmi.</li>
+</ul>
+</div>
+<div style="flex:1;background:#fff;border:1px solid #DDE0EA;border-radius:20px;padding:26px 30px" class="ft">
+<h3 style="margin:0 0 14px;font-size:22px;font-weight:700">Langkah teknis berikutnya</h3>
+<ul style="margin:0;padding-left:20px">
+<li>Saran: Expo (React Native) + Supabase, satu basis kode untuk Android dan iOS.</li>
+<li>Repo GitHub private: folder app, db, content (soal berversi); rahasia di GitHub Secrets.</li>
+<li>GitHub Actions untuk build otomatis; uji coba ke guru sebelum rilis ke toko aplikasi.</li>
+<li>Rilis awal: Matematika dan Bahasa Indonesia untuk kelas 6, 9, 12.</li>
+</ul>
+</div>
+</div>
+<p style="margin:0;font-size:15px;color:#5B6070">Angka, nama, dan skor pada semua layar hanyalah contoh data (placeholder), bukan data nyata.</p>
+</footer>
+
+</div>
+</body>
+</html>
