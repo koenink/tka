@@ -7,6 +7,8 @@ import { summarize } from '../../src/logic/scoring';
 import { competencyStats } from '../../src/logic/stats';
 import { SUBJECT_INFO } from '../../src/logic/curriculum';
 import { tryoutPackages } from '../../src/content';
+import { scoreView } from '../../src/logic/simtro';
+import { ShareCard } from '../../src/ui/ShareCard';
 import { useApp } from '../../src/state/AppContext';
 import { useStartSession } from '../../src/state/useStartSession';
 import { formatDuration, percent } from '../../src/ui/format';
@@ -15,9 +17,15 @@ import { colors } from '../../src/ui/theme';
 
 const MODE_LABEL = { practice: 'Latihan', daily: 'Kuis harian', remedial: 'Remedial', tryout: 'Simulasi acak' } as const;
 
+function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'P';
+  return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('');
+}
+
 export default function Result() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { attempts, bank } = useApp();
+  const { attempts, bank, profile } = useApp();
   const router = useRouter();
   const starter = useStartSession();
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -31,6 +39,9 @@ export default function Result() {
 
   if (!attempt || !sum) return <Redirect href="/(tabs)" />;
 
+  // Skor simulasi SIMTRO: kelas 6 dan 9 persen, kelas 12 skala 200–800 dengan kategori.
+  const isSim = attempt.mode === 'tryout';
+  const view = isSim ? scoreView(attempt.grade, sum.score) : null;
   const pkgTitle = attempt.packageId ? tryoutPackages.find((p) => p.id === attempt.packageId)?.title : undefined;
   const title = pkgTitle
     ?? (attempt.subject === 'ALL' ? MODE_LABEL[attempt.mode] : `${MODE_LABEL[attempt.mode]} · ${SUBJECT_INFO[attempt.subject].name}`);
@@ -41,8 +52,17 @@ export default function Result() {
       <Card tone="primary">
         <Row style={{ gap: 16 }}>
           <View style={{ alignItems: 'center', minWidth: 90 }}>
-            <T style={{ color: colors.white, fontSize: 44, fontWeight: '800', lineHeight: 50 }}>{String(Math.round(sum.score))}</T>
-            <T v="small" style={{ color: '#E8E9FB' }}>dari 100</T>
+            {view ? (
+              <>
+                <T style={{ color: colors.white, fontSize: 44, fontWeight: '800', lineHeight: 50 }}>{String(Math.round(view.value))}</T>
+                <T v="small" style={{ color: '#E8E9FB' }}>{view.category ?? 'skala 200–800'}</T>
+              </>
+            ) : (
+              <>
+                <T style={{ color: colors.white, fontSize: 44, fontWeight: '800', lineHeight: 50 }}>{String(Math.round(sum.score))}</T>
+                <T v="small" style={{ color: '#E8E9FB' }}>dari 100</T>
+              </>
+            )}
           </View>
           <View style={{ flex: 1, gap: 2 }}>
             <T style={{ color: colors.white }}>{`Benar penuh: ${sum.correctCount}`}</T>
@@ -67,6 +87,21 @@ export default function Result() {
               </View>
             ))}
           </Card>
+        </>
+      ) : null}
+
+      {isSim && view ? (
+        <>
+          <T v="h2">Bagikan</T>
+          <ShareCard
+            title={pkgTitle ?? 'Simulasi'}
+            view={view}
+            initials={initialsOf(profile?.name ?? 'Peserta')}
+            points={sum.points}
+          />
+          <T v="small" style={{ color: colors.muted }}>
+            {`Skor ini mengikuti aturan penilaian yang serupa dengan TKA, tetapi bukan skor resmi.`}
+          </T>
         </>
       ) : null}
 

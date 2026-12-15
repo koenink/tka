@@ -7,7 +7,12 @@ Nama game menjadi **SIMTRO** (Simulator Tryout). Pemisahan TKA dan tryout dihapu
 - Aturan penilaian: kelas 6 dan 9 memakai 0–100 (persentase berbobot kesulitan). Kelas 12 memakai skala simulasi 200–800 dengan kategori Waduh/Okay/Good. Konversi 200–800 bersifat linear dan buatan aplikasi.
 - Waktu per tahap 5 soal dihitung proporsional terhadap waktu resmi.
 - Komposisi soal 60% PG, 30% PG kompleks, 10% Benar-Salah, dengan grup bacaan yang tetap utuh.
-- Modul logika baru `src/logic/simtro.ts` dengan 9 tes. Tampilan tahap, grup, dan bagikan hasil belum dikerjakan (lihat `docs/07-simtro.md`).
+- Modul logika baru `src/logic/simtro.ts` dengan 9 tes.
+- Layar tahap dengan latar kelas dekoratif (guru dan teman kelas hanya hiasan). Tiap tahap punya waktu sendiri; tahap yang habis dikunci.
+- Sesi bisa dijeda ("Simpan & lanjut nanti"). Jam berhenti saat dijeda, dan sesi yang belum selesai tersimpan di perangkat. Beranda menampilkan tombol lanjutkan.
+- Hasil simulasi memakai `scoreView`: kelas 6/9 0–100, kelas 12 skala 200–800 dengan kategori. Ditambah kartu bagikan (teks lewat Share bawaan; tidak memuat soal, kunci jawaban, atau nama lengkap).
+- `src/logic/stages.ts` dan `src/logic/session.ts` (jeda/lanjut) dengan tes. Total tes 68.
+- Belum dikerjakan: kartu bagikan sebagai gambar, pembahasan per soal, analisis per materi (ditunda), grup dengan kode/QR (butuh backend), dan pembuatan paket dari `composeMix`.
 
 ## 1.1.2 · 2026-12-16
 

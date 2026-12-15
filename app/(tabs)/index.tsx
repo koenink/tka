@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { GRADE_INFO, SUBJECT_INFO, subjectsForGrade } from '../../src/logic/curriculum';
 import { answeredToday, currentStreak, recommendChapter, subjectProgress } from '../../src/logic/stats';
 import { useApp } from '../../src/state/AppContext';
+import { useSession } from '../../src/state/SessionContext';
 import { useStartSession } from '../../src/state/useStartSession';
 import { Bar, Button, Card, Row, Screen, T } from '../../src/ui/kit';
 import { colors } from '../../src/ui/theme';
@@ -12,6 +13,7 @@ export default function Home() {
   const { profile, attempts, bank } = useApp();
   const router = useRouter();
   const starter = useStartSession();
+  const { session: runningSession } = useSession();
 
   const now = Date.now();
   const grade = profile?.grade ?? 6;
@@ -36,6 +38,14 @@ export default function Home() {
           <T v="small" style={{ color: colors.warn, fontWeight: '700' }}>{`${streak} hari beruntun`}</T>
         </View>
       </Row>
+
+      {runningSession ? (
+        <Card tone="soft">
+          <T v="h3">{runningSession.packageId ? 'SIMTRO belum selesai' : 'Sesi belum selesai'}</T>
+          <T v="muted">{`Soal ${runningSession.index + 1} dari ${runningSession.questions.length}. Waktu berhenti saat disimpan.`}</T>
+          <Button label="Lanjutkan" onPress={() => router.push('/session')} style={{ marginTop: 8 }} />
+        </Card>
+      ) : null}
 
       {recChapter ? (
         <Card tone="primary">

@@ -26,6 +26,8 @@ export interface Session {
   /** batas waktu total (detik) untuk simulasi; null = tanpa batas */
   limitSec: number | null;
   packageId: string | null;
+  /** kapan sesi dijeda (disimpan atau ditinggal); null = sedang berjalan */
+  pausedAt: number | null;
 }
 
 export interface CreateSessionInput {
@@ -56,6 +58,7 @@ export function createSession(input: CreateSessionInput): Session {
     enteredAt: input.now,
     limitSec: input.limitSec ?? null,
     packageId: input.packageId ?? null,
+    pausedAt: null,
   };
 }
 
@@ -64,7 +67,28 @@ export function currentQuestion(s: Session): Question {
 }
 
 function elapsedSec(s: Session, now: number): number {
-  return Math.min(MAX_TIME_PER_QUESTION_SEC, Math.max(0, (now - s.enteredAt) / 1000));
+  const t = s.pausedAt ?? now;
+  return Math.min(MAX_TIME_PER_QUESTION_SEC, Math.max(0, (t - s.enteredAt) / 1000));
+}
+
+/** Waktu (detik) yang sudah berjalan pada soal saat ini dan belum dicatat; 0 saat dijeda. */
+export function liveTimeSec(s: Session, now: number): number {
+  const a = s.answers[currentQuestion(s).id];
+  if (a.checked) return 0;
+  return elapsedSec(s, now);
+}
+
+/** Menjeda sesi: waktu soal berjalan dicatat dan jam berhenti sampai dilanjutkan. */
+export function pauseSession(s: Session, now: number): Session {
+  if (s.pausedAt != null) return s;
+  return { ...settleTime(s, now), pausedAt: now };
+}
+
+/** Melanjutkan sesi yang dijeda: seluruh jam digeser sebesar lamanya jeda. */
+export function resumeSession(s: Session, now: number): Session {
+  if (s.pausedAt == null) return s;
+  const shift = Math.max(0, now - s.pausedAt);
+  return { ...s, startedAt: s.startedAt + shift, enteredAt: s.enteredAt + shift, pausedAt: null };
 }
 
 /** Menambah waktu yang dihabiskan pada soal saat ini (kecuali sudah diperiksa), lalu mengatur ulang penanda masuk. */
@@ -109,7 +133,8 @@ export function toggleFlag(s: Session, qid: string): Session {
 /** Sisa waktu (detik) pada simulasi; null jika tanpa batas. */
 export function remainingSec(s: Session, now: number): number | null {
   if (s.limitSec == null) return null;
-  return Math.max(0, Math.round(s.limitSec - (now - s.startedAt) / 1000));
+  const t = s.pausedAt ?? now;
+  return Math.max(0, Math.round(s.limitSec - (t - s.startedAt) / 1000));
 }
 
 export function answeredCount(s: Session): number {
@@ -123,7 +148,7 @@ export function finishSession(s: Session, now: number): Attempt {
     return buildAnswerRecord(q, a.selected, a.timeSec, a.flagged);
   });
   const sum = summarize(records);
-  let duration = Math.max(0, Math.round((now - s.startedAt) / 1000));
+  let duration = Math.max(0, Math.round(((s.pausedAt ?? now) - s.startedAt) / 1000));
   if (s.limitSec != null) duration = Math.min(duration, s.limitSec);
   return {
     id: s.id,
