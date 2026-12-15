@@ -1,41 +1,18 @@
 name: CI
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.x
-          # Setelah package-lock.json ditambahkan ke repo, aktifkan: cache: npm
-
-      # Dua langkah ini murni Node (tanpa npm install) sehingga memberi sinyal meski instalasi bermasalah.
-      - name: Validasi bank soal
-        run: node scripts/validate-content.mjs
-
-      - name: Tes logika
-        run: npm test
-
-      - name: Instal dependensi
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            echo "package-lock.json belum ada: instal dan selaraskan versi Expo (jalankan 'npm run setup' lokal lalu commit lockfile)."
-            npm install
-            npx expo install --fix
-          fi
-
-      - name: Cek tipe
-        run: npm run typecheck
-
-      - name: Cek bundel Android (Metro)
-        run: npx expo export --platform android --output-dir dist
+          node-version: 22
+      - run: npm run validate
+      - run: npm test
+      - run: node scripts/build-public.mjs

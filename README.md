@@ -1,62 +1,110 @@
-# Latihan TKA (nama sementara)
+# Malas Belajar · Admin Bank Soal
 
-Aplikasi mobile (Expo / React Native) untuk berlatih **Tes Kemampuan Akademik (TKA)** kelas **6 (SD/MI), 9 (SMP/MTs), dan 12 (SMA/SMK/MA)**.
+**v1.1.0**: paket tryout resmi.
 
-**Versi 1.1.0 (beta).** Berjalan penuh secara offline; akun online dan peringkat bersifat opsional.
+Dashboard administrator untuk bank soal **Latihan TKA**. Berupa situs statis (HTML + JavaScript tanpa framework), **tanpa server**: semua perubahan dikirim sebagai komit ke repo GitHub, dan GitHub Pages menerbitkan versi publik.
 
-## Isi v1
+Repo ini adalah **sumber kebenaran soal**. Repo aplikasi (`latihan-tka`) tidak lagi mengedit soal; ia mengambil soal yang sudah ditelaah dari situs ini (lihat "Integrasi aplikasi" di bawah).
 
-| Fitur | Keterangan |
-|---|---|
-| Orientasi | Nama panggilan, pilih kelas 6/9/12, sekolah (opsional) |
-| Bank soal | 131 soal orisinal: Matematika dan Bahasa Indonesia untuk kelas 6, 9, 12; Bahasa Inggris untuk kelas 12 |
-| Bentuk soal | Pilihan ganda, multi-jawaban, kategori (Benar/Salah), dan soal grup dengan bacaan/data bersama |
-| Mode | Latihan per bab, kuis harian, remedial otomatis, paket tryout resmi (soal tetap, waktu per paket, pembahasan setelah selesai), simulasi acak berwaktu |
-| Penilaian | Skor 0-100 dengan kredit sebagian, poin tertimbang kesulitan, waktu per soal, pembahasan |
-| Dashboard | Progres mapel, target harian, hari beruntun, tren skor mingguan, peta kompetensi kuat/lemah, riwayat |
-| Peringkat | Poin pekanan per kelas (anti-"farming", bonus konsistensi); papan online opsional via Supabase |
-| Lencana | 8 lencana progres pribadi |
-| Laporan | Ringkasan mingguan yang dapat dibagikan ke orang tua/guru lewat menu bagikan |
-| Privasi | Data di perangkat; nama tampil sebagai inisial secara default; hapus data lokal dan hapus akun online dari dalam aplikasi |
+## Fitur
 
-**Belum ada di v1:** soal mapel pilihan kelas 12 (Fisika, Biologi, dll.), akun/dashboard terpisah untuk orang tua dan guru, penilaian sisi server. Lihat `docs/04-roadmap.md`.
+- **Bank soal**: filter per mapel, kelas, bab, status, tipe, dan pencarian; ubah status massal; hapus terpilih.
+- **Editor soal**: tiga tipe (pilihan ganda, multi-jawaban, kategori Benar/Salah), soal grup dengan bacaan bersama, bab dan kompetensi baru, validasi langsung sebelum disimpan.
+- **Impor CSV massal**: unduh templat, isi, unggah. Pratinjau menunjukkan soal baru, yang diperbarui, dan galat per nomor baris. Baris yang salah dilewati; baris yang benar tetap diterapkan.
+- **Ekspor CSV** seluruh bank (format yang sama dengan impor, bisa diedit lalu diimpor ulang).
+- **Mapel & bab**: ubah nama, tambah, dan hapus bab/kompetensi (hanya yang tidak dipakai).
+- **Paket tryout**: buat paket tetap (judul, mapel, kelas, durasi, deskripsi, urutan soal 5–60). Pilih soal dari bank dengan mapel dan kelas yang sama. Durasi bisa diatur otomatis (2 menit per soal).
+- **Kirim**: satu komit atomik per penyimpanan. Jika cabang berubah di tempat lain, komit ditolak dan tidak ada yang tertimpa.
 
-## Mulai cepat
+## Alur kerja
+
+1. Tulis atau impor soal. Status baru: `draft`.
+2. Guru menelaah, lalu ubah status ke `ditelaah` (`reviewed`).
+3. Saat siap tampil, ubah ke `terbit` (`published`). Hanya `ditelaah` dan `terbit` yang masuk ke situs publik.
+4. Kirim. GitHub Actions memvalidasi, membangun `dist/`, dan menerbitkannya ke Pages (±1–2 menit).
+
+## Paket tryout
+
+Paket disimpan di `content/tryouts.json`. Aturan:
+
+- Paket hanya tampil di aplikasi siswa dengan **status Terbit**.
+- Situs publik hanya memuat paket terbit yang **semua soalnya sudah ditelaah atau terbit**. Paket lain tercatat di log build ("tidak terbit") dan tidak mengganggu situs.
+- Galat validasi (soal tidak ada, mapel/kelas tidak cocok, jumlah di luar 5–60, durasi di luar 5–180 menit) menghalangi kirim.
+
+## Format CSV
+
+Pemisah kolom koma atau titik koma (Excel Indonesia) dikenali otomatis. Kolom:
+
+| Kolom | Isi | Contoh |
+|---|---|---|
+| `id` | Kosongkan untuk id otomatis | `MAT6-024` |
+| `mapel` | MAT, BIN, atau BING | `MAT` |
+| `kelas` | 6, 9, atau 12 | `6` |
+| `bab`, `kompetensi` | Judul; dibuat otomatis bila belum ada | `Pecahan` |
+| `kesulitan` | mudah / sedang / sulit | `mudah` |
+| `tipe` | tunggal / multi / kategori | `multi` |
+| `grup`, `bacaan` | Id grup (opsional) dan teks bacaan. `bacaan` wajib pada baris pertama grup baru | `teks-hujan` |
+| `soal` | Pertanyaan | |
+| `opsi_a` … `opsi_f` | Pilihan (3–5; kategori 2–6 pernyataan) | |
+| `kunci` | Pilihan/multi: huruf dipisah `\|` (`A\|C`). Kategori: `B\|S\|B` untuk tiap pernyataan | `B` |
+| `pembahasan` | Wajib | |
+| `status` | draft / ditelaah / terbit (kosong = draft) | `draft` |
+
+Templat siap pakai tersedia di tombol **Unduh templat CSV**.
+
+## Setup (sekali)
+
+1. Buat repo baru **privat atau publik** (lihat catatan keamanan). Unggah isi folder ini, atau push dari terminal.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. Buat **fine-grained personal access token** di GitHub (Settings → Developer settings):
+   - Repository access: hanya repo ini.
+   - Permissions: **Contents: Read and write**. Tidak perlu izin lain.
+   - Masa berlaku pendek (mis. 90 hari).
+4. Buka situs (`https://<user>.github.io/<repo>/`), isi pemilik, nama repo, cabang, dan token di tab **Pengaturan**. Token disimpan di browser ini; centang "ingat" hanya di komputer pribadi.
+
+## Menjalankan lokal
 
 ```bash
-npm run setup      # npm install + npx expo install --fix (menyelaraskan versi dengan Expo SDK), lalu commit package-lock.json
-npm run check      # validasi soal + cek tipe + tes
-npx expo start     # jalankan di Expo Go / emulator
+npm run check          # validasi bank + tes unit
+npm run serve          # http://localhost:8080 (dashboard)
+npm run e2e            # uji browser Chromium dengan GitHub API tiruan (butuh Playwright)
+npm run build          # membangun dist/ seperti Pages
 ```
 
-Build APK uji coba (EAS) dan rilis: lihat **`docs/05-build-dan-rilis.md`**.
+## Integrasi aplikasi
 
-> **Penting, status verifikasi.** Repo ini disusun di lingkungan tanpa akses `npm install`, jadi **aplikasi belum pernah dijalankan atau dibuild**. Yang sudah diverifikasi: validator bank soal, 39 tes logika (Node), pengecekan tipe ketat untuk lapisan logika, dan sintaks seluruh berkas TSX. Yang belum: pengecekan tipe UI penuh, bundel Metro, dan tampilan di perangkat. Jalankan `npm run setup` dan `npm run check`; kemungkinan ada perbaikan kecil pada percobaan pertama (lihat bagian Pemecahan masalah di `docs/05-build-dan-rilis.md`).
+Pages menerbitkan:
 
-## Struktur repo
+- `data/manifest.json`: daftar berkas, jumlah soal publik, dan `hash` per berkas.
+- `data/<mapel>-<kelas>.json`: soal berstatus ditelaah/terbit saja, tanpa draf.
+
+- `data/tryouts.json`: paket tryout yang lolos (lihat bagian Paket tryout).
+
+Aplikasi cukup mengambil `manifest.json`, lalu mengunduh hanya berkas yang `hash`-nya berubah, dan menyimpannya di cache perangkat. Bank yang dibundel di aplikasi tetap dipakai sebagai cadangan saat offline. **Integrasi ini belum dikerjakan di aplikasi** (lihat catatan di ringkasan).
+
+## Keamanan dan keterbatasan (baca sebelum dipakai)
+
+- **Repo publik = soal dan kunci jawaban terbaca siapa pun.** GitHub Pages untuk repo privat memerlukan paket berbayar. Kunci jawaban pada akhirnya ada di aplikasi juga, jadi untuk latihan ini biasanya dapat diterima; untuk asesmen berisiko tinggi tidak.
+- **Token** dengan izin tulis disimpan di `sessionStorage` (hilang saat tab ditutup) atau `localStorage` (jika dicentang "ingat"). Siapa pun yang membuka browser itu bisa memakainya. Jangan pakai di komputer bersama. Cabut token di GitHub bila perangkat hilang.
+- **Tidak ada login dan peran.** Siapa pun yang memegang token bisa menulis. Pembatasan dilakukan lewat izin token dan proteksi cabang.
+- **Proteksi cabang** (disarankan): Settings → Branches → aktifkan pull request wajib. Dengan itu, token hanya bisa membuka PR; penggabungan dilakukan admin. Dashboard saat ini menulis langsung ke cabang, jadi jika proteksi aktif, kirim akan gagal dan perlu diubah ke alur PR (belum diimplementasikan).
+- **Cache CDN** tidak dipakai di sini; data diambil langsung dari Pages atau GitHub, sehingga perubahan tampil setelah workflow selesai.
+- Dashboard diberi `noindex` tetapi tetap dapat dibuka siapa pun; ia tidak menampilkan data tanpa token.
+
+## Struktur
 
 ```
-app/                     # layar (Expo Router): onboarding, tab, sesi, hasil, akun
-  (tabs)/                # Beranda, Latihan, Statistik, Peringkat, Profil
-src/
-  logic/                 # logika murni TypeScript (skor, pemilihan soal, sesi, statistik, peringkat) + tes
-  state/                 # context aplikasi dan sesi, penyimpanan lokal
-  ui/                    # komponen dan tema
-  lib/                   # klien Supabase (opsional)
-  content/index.ts       # memuat bank soal JSON
-content/questions/       # bank soal (JSON), sumber kebenaran
-scripts/                 # validate-content.mjs, make-icons.py
-tests/                   # tes Node (node:test)
-supabase/migrations/     # SQL peringkat + hapus akun (belum diuji pada instance nyata)
-.github/workflows/       # ci.yml, build-android.yml
-docs/                    # rancangan, cakupan TKA, layar, roadmap, build, keamanan
-design/mockup-rekap.html # rekap mockup 12 layar (rancangan awal)
-db/target-schema.sql     # skema target jangka panjang (bukan yang dipakai v1)
+index.html            dashboard
+css/style.css
+src/schema.js         validasi (dipakai dashboard, CLI, dan build)
+src/csv.js            parser CSV, templat, ekspor, rencana impor
+src/store.js          operasi bank di memori
+src/github.js         klien GitHub (baca, komit atomik)
+src/app.js            antarmuka
+content/questions/    bank soal (sumber kebenaran)
+src/tryouts.js         validasi paket tryout dan penyaringan untuk publikasi
+content/tryouts.json  paket tryout (sumber kebenaran)
+scripts/              validate.mjs, build-public.mjs, serve.mjs
+tests/                tes unit (node:test) dan e2e.mjs (Playwright)
+.github/workflows/    ci.yml (validasi + tes), pages.yml (terbitkan)
 ```
-
-## Catatan penting
-
-- **Soal berstatus `draft`** (belum ditelaah guru). Jangan rilis ke publik sebelum soal ditelaah; setelah itu ubah status dan set `INCLUDE_DRAFT_QUESTIONS = false` di `src/config.ts`. Lihat `content/README.md`.
-- Repo ini **private**. Jangan commit `.env`, keystore, atau data siswa. Kunci `anon` Supabase memang publik; kunci `service_role` tidak boleh masuk aplikasi atau repo.
-- Detail resmi TKA (jadwal, durasi, mapel pilihan) dapat berubah. Jumlah soal dan waktu simulasi di aplikasi adalah pendekatan, bukan ketentuan resmi. Rujukan: `docs/02-cakupan-tka.md`.
-- Aplikasi ini bukan produk resmi Kemendikdasmen.
