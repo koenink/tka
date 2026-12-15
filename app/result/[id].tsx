@@ -13,7 +13,7 @@ import { formatDuration, percent } from '../../src/ui/format';
 import { Bar, Button, Card, Row, Screen, T } from '../../src/ui/kit';
 import { colors } from '../../src/ui/theme';
 
-const MODE_LABEL = { practice: 'Latihan', daily: 'Kuis harian', remedial: 'Remedial', tryout: 'Simulasi TKA' } as const;
+const MODE_LABEL = { practice: 'Latihan', daily: 'Kuis harian', remedial: 'Remedial', tryout: 'Simulasi acak' } as const;
 
 export default function Result() {
   const { id } = useLocalSearchParams<{ id: string }>();

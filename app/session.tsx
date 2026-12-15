@@ -11,7 +11,7 @@ import { Button, Card, Screen, T } from '../src/ui/kit';
 import { QuestionView } from '../src/ui/QuestionView';
 import { colors, radius } from '../src/ui/theme';
 
-const MODE_LABEL = { practice: 'Latihan', daily: 'Kuis harian', remedial: 'Remedial', tryout: 'Simulasi TKA' } as const;
+const MODE_LABEL = { practice: 'Latihan', daily: 'Kuis harian', remedial: 'Remedial', tryout: 'Simulasi acak' } as const;
 
 export default function SessionScreen() {
   const { session, select, check, go, flag, finish, abandon } = useSession();

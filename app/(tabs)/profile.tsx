@@ -175,7 +175,7 @@ export default function Profile() {
 
       <T v="h2">Tentang</T>
       <Card tone="soft">
-        <T v="small">{`Latihan TKA versi ${APP_VERSION}`}</T>
+        <T v="small">{`SIMTRO versi ${APP_VERSION}`}</T>
         {INCLUDE_DRAFT_QUESTIONS ? (
           <T v="muted">Versi beta: soal ditulis orisinal berdasarkan kisi-kisi dan belum ditelaah guru. Jika menemukan kekeliruan pada soal atau pembahasan, laporkan kepada pengembang.</T>
         ) : null}

@@ -43,7 +43,7 @@ export function buildWeeklyReport(profile: Profile, attempts: Attempt[], bank: B
     `Topik terkuat: ${title(strongest?.competency)}`,
     `Perlu didampingi: ${title(weakest?.competency)}`,
     '',
-    'Dibuat oleh aplikasi Latihan TKA (soal beta, belum ditelaah guru).',
+    'Dibuat oleh aplikasi SIMTRO (soal beta, belum ditelaah guru).',
   ];
   return lines.join('\n');
 }

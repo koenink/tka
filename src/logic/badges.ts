@@ -12,7 +12,7 @@ export const BADGES: BadgeDef[] = [
   { code: 'first_session', title: 'Langkah pertama', description: 'Selesaikan sesi latihan pertamamu.' },
   { code: 'streak_3', title: '3 hari beruntun', description: 'Berlatih 3 hari berturut-turut.' },
   { code: 'streak_7', title: '7 hari beruntun', description: 'Berlatih 7 hari berturut-turut.' },
-  { code: 'first_tryout', title: 'Simulasi pertama', description: 'Selesaikan satu simulasi TKA.' },
+  { code: 'first_tryout', title: 'Simulasi pertama', description: 'Selesaikan satu simulasi acak atau paket tryout.' },
   { code: 'chapter_done', title: 'Satu bab tuntas', description: 'Jawab benar semua soal dalam satu bab.' },
   { code: 'answered_100', title: '100 soal', description: 'Kerjakan 100 soal.' },
   { code: 'answered_500', title: '500 soal', description: 'Kerjakan 500 soal.' },

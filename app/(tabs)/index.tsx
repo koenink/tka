@@ -74,8 +74,8 @@ export default function Home() {
           <T v="h3">Kuis harian</T>
           <T v="muted">10 soal, set sama untuk semua siswa kelasmu hari ini</T>
         </Card>
-        <Card style={{ flex: 1 }} onPress={() => router.push('/(tabs)/practice')} accessibilityLabel="Simulasi TKA">
-          <T v="h3">Simulasi TKA</T>
+        <Card style={{ flex: 1 }} onPress={() => router.push('/(tabs)/practice')} accessibilityLabel="Simulasi acak">
+          <T v="h3">Simulasi acak</T>
           <T v="muted">Berwaktu, meniru ujian berbasis komputer</T>
         </Card>
       </Row>

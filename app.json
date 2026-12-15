@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "Latihan TKA",
-    "slug": "latihan-tka",
-    "scheme": "latihantka",
-    "version": "1.1.1",
+    "name": "SIMTRO",
+    "slug": "simtro",
+    "scheme": "simtro",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "id.example.latihantka"
+      "bundleIdentifier": "id.example.simtro"
     },
     "android": {
-      "package": "id.example.latihantka",
+      "package": "id.example.simtro",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",

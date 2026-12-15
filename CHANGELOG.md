@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 · 2026-12-16 (alpha)
+
+Nama game menjadi **SIMTRO** (Simulator Tryout). Pemisahan TKA dan tryout dihapus dari sisi siswa.
+
+- Aturan penilaian: kelas 6 dan 9 memakai 0–100 (persentase berbobot kesulitan). Kelas 12 memakai skala simulasi 200–800 dengan kategori Waduh/Okay/Good. Konversi 200–800 bersifat linear dan buatan aplikasi.
+- Waktu per tahap 5 soal dihitung proporsional terhadap waktu resmi.
+- Komposisi soal 60% PG, 30% PG kompleks, 10% Benar-Salah, dengan grup bacaan yang tetap utuh.
+- Modul logika baru `src/logic/simtro.ts` dengan 9 tes. Tampilan tahap, grup, dan bagikan hasil belum dikerjakan (lihat `docs/07-simtro.md`).
+
+## 1.1.2 · 2026-12-16
+
+- Label "Simulasi TKA" diganti menjadi "Simulasi acak" di beranda, layar soal, hasil, dan lencana. Istilah TKA hanya dipakai untuk merujuk tes resmi.
+- Lencana "Simulasi pertama" kini mencakup simulasi acak dan paket tryout.
+
 ## 1.1.1 · 2026-12-16
 
 Perbaikan build dan CI.

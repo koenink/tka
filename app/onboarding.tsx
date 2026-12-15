@@ -38,7 +38,7 @@ export default function Onboarding() {
   return (
     <Screen>
       <View style={{ gap: 4, marginTop: 8 }}>
-        <T v="h1">Selamat datang di Latihan TKA</T>
+        <T v="h1">Selamat datang di SIMTRO</T>
         <T v="muted">Latihan soal untuk persiapan Tes Kemampuan Akademik kelas 6, 9, dan 12.</T>
       </View>
 

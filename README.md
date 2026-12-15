@@ -1,4 +1,4 @@
-# Latihan TKA (nama sementara)
+# SIMTRO (nama sementara)
 
 Aplikasi mobile (Expo / React Native) untuk berlatih **Tes Kemampuan Akademik (TKA)** kelas **6 (SD/MI), 9 (SMP/MTs), dan 12 (SMA/SMK/MA)**.
 
